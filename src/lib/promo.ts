@@ -4,7 +4,7 @@
  * usages). That alone hides the sitewide banner and reverts every price on
  * the Pricing page back to normal — nothing else needs to change.
  */
-export const PROMO_ACTIVE = true;
+export const PROMO_ACTIVE = false;
 export const PROMO_PERCENT = 15;
 export const PROMO_MESSAGE = "Launch offer: 15% off everything, for a limited time.";
 

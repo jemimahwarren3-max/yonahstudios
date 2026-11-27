@@ -32,6 +32,7 @@ export const pricingGroups: PriceGroup[] = [
       { name: "Landing page (1 page)", price: "$80" },
       { name: "Brochure website (3–4 pages)", price: "$150" },
       { name: "Full website (7–10 pages)", price: "$250" },
+      { name: "Premium website", price: "From $500", note: "Custom design, advanced functionality and premium build quality." },
       { name: "Google Business Profile setup", price: "$20" },
     ],
   },
