@@ -49,8 +49,8 @@ export function ScrollShowcase({ id }: { id?: string }) {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: triggerRef.current,
-            pin: stickyRef.current,
+            trigger: stickyRef.current,
+            pin: true,
             start: "top top",
             end: `+=${n * 100}vh`,
             scrub: 1.2,
@@ -187,13 +187,6 @@ export function ScrollShowcase({ id }: { id?: string }) {
           ))}
         </div>
       </div>
-
-      {/* Spacer for the pin duration — desktop only */}
-      <div
-        className="hidden md:block"
-        style={{ height: `${showcaseItems.length * 100}vh` }}
-        aria-hidden
-      />
 
       {/* Mobile: plain stacked list */}
       <div className="flex flex-col gap-20 px-5 py-20 md:hidden">

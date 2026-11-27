@@ -6,11 +6,11 @@ type Variant = "primary" | "outline" | "light";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-charcoal text-ivory hover:bg-terracotta",
+    "bg-foreground text-background hover:bg-accent hover:text-accent-foreground",
   outline:
-    "border border-charcoal/20 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory",
+    "border border-border text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
   light:
-    "border border-ivory/30 text-ivory hover:bg-ivory hover:text-charcoal",
+    "border border-background/30 text-background hover:bg-accent hover:text-accent-foreground hover:border-accent",
 };
 
 export function ButtonLink({

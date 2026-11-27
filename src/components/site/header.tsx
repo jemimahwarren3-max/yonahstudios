@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { nav, whatsappLink } from "@/lib/site";
+import { PROMO_ACTIVE } from "@/lib/promo";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -29,7 +30,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 z-50 transition-all duration-500",
+        PROMO_ACTIVE ? "top-9" : "top-0",
         scrolled
           ? "border-b border-border/40 bg-background/80 backdrop-blur-xl"
           : "bg-transparent"
