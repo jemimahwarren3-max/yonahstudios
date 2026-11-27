@@ -21,6 +21,8 @@
   --color-cobalt: var(--cobalt);
   --color-mint: var(--mint);
   --color-coral: var(--coral);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,8 +40,6 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -60,87 +60,59 @@
 }
 
 :root {
-  /* Brand tokens — shifted cleaner/cooler for the editorial feel */
-  --ivory: oklch(0.98 0.003 90);
-  --charcoal: oklch(0.20 0.01 260);
-  --terracotta: oklch(0.63 0.13 42);
-  --terracotta-foreground: oklch(0.99 0.006 85);
-  --blush: oklch(0.93 0.022 30);
-  --peach: oklch(0.93 0.035 62);
-  --sand: oklch(0.96 0.006 90);
+  /* ── Dark editorial base ── */
+  --background:    oklch(0.09 0.008 260);
+  --foreground:    oklch(0.97 0.004 85);
+  --card:          oklch(0.12 0.009 260);
+  --card-foreground: oklch(0.97 0.004 85);
+  --popover:       oklch(0.12 0.009 260);
+  --popover-foreground: oklch(0.97 0.004 85);
+  --muted:         oklch(0.16 0.008 260);
+  --muted-foreground: oklch(0.58 0.012 260);
+  --border:        oklch(0.22 0.009 260);
+  --input:         oklch(0.22 0.009 260);
+  --ring:          oklch(0.72 0.22 160);
 
-  /* Editorial accent bands — Dropbox-inspired vivid blocks */
-  --cobalt: oklch(0.50 0.18 260);
-  --mint: oklch(0.82 0.14 165);
-  --coral: oklch(0.72 0.16 25);
+  /* ── Accent: electric lime — used sparingly ── */
+  --accent:        oklch(0.86 0.22 134);
+  --accent-foreground: oklch(0.09 0.008 260);
 
-  /* Semantic (shadcn) */
-  --background: oklch(0.99 0.002 90);
-  --foreground: oklch(0.20 0.01 260);
-  --card: oklch(0.99 0.002 90);
-  --card-foreground: oklch(0.20 0.01 260);
-  --popover: oklch(0.99 0.002 90);
-  --popover-foreground: oklch(0.20 0.01 260);
-  --primary: oklch(0.22 0.012 260);
-  --primary-foreground: oklch(0.99 0.002 90);
-  --secondary: oklch(0.96 0.006 90);
-  --secondary-foreground: oklch(0.22 0.012 260);
-  --muted: oklch(0.96 0.006 90);
-  --muted-foreground: oklch(0.50 0.015 260);
-  --accent: oklch(0.63 0.13 42);
-  --accent-foreground: oklch(0.99 0.006 85);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.005 260);
-  --input: oklch(0.92 0.005 260);
-  --ring: oklch(0.63 0.13 42);
-  --chart-1: oklch(0.63 0.13 42);
+  /* ── Semantic ── */
+  --primary:       oklch(0.97 0.004 85);
+  --primary-foreground: oklch(0.09 0.008 260);
+  --secondary:     oklch(0.16 0.008 260);
+  --secondary-foreground: oklch(0.97 0.004 85);
+  --destructive:   oklch(0.577 0.245 27.325);
+
+  /* ── Legacy aliases (keep for components not yet rewritten) ── */
+  --ivory:         oklch(0.97 0.004 85);
+  --charcoal:      oklch(0.09 0.008 260);
+  --terracotta:    oklch(0.86 0.22 134);  /* remapped to accent */
+  --terracotta-foreground: oklch(0.09 0.008 260);
+  --blush:         oklch(0.16 0.008 260);
+  --peach:         oklch(0.16 0.008 260);
+  --sand:          oklch(0.14 0.008 260);
+  --cobalt:        oklch(0.86 0.22 134);
+  --mint:          oklch(0.14 0.008 260);
+  --coral:         oklch(0.16 0.009 260);
+
+  --radius: 0.5rem;
+
+  /* ── Sidebar ── */
+  --sidebar: oklch(0.12 0.009 260);
+  --sidebar-foreground: oklch(0.97 0.004 85);
+  --sidebar-primary: oklch(0.97 0.004 85);
+  --sidebar-primary-foreground: oklch(0.09 0.008 260);
+  --sidebar-accent: oklch(0.16 0.008 260);
+  --sidebar-accent-foreground: oklch(0.97 0.004 85);
+  --sidebar-border: oklch(0.22 0.009 260);
+  --sidebar-ring: oklch(0.86 0.22 134);
+
+  --chart-1: oklch(0.86 0.22 134);
   --chart-2: oklch(0.72 0.08 62);
   --chart-3: oklch(0.55 0.05 50);
-  --chart-4: oklch(0.8 0.04 40);
-  --chart-5: oklch(0.4 0.03 50);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.99 0.002 90);
-  --sidebar-foreground: oklch(0.20 0.01 260);
-  --sidebar-primary: oklch(0.22 0.012 260);
-  --sidebar-primary-foreground: oklch(0.99 0.002 90);
-  --sidebar-accent: oklch(0.96 0.006 90);
-  --sidebar-accent-foreground: oklch(0.22 0.012 260);
-  --sidebar-border: oklch(0.92 0.005 260);
-  --sidebar-ring: oklch(0.63 0.13 42);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --chart-4: oklch(0.80 0.04 40);
+  --chart-5: oklch(0.40 0.03 50);
 }
 
 @layer base {
@@ -148,7 +120,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans;
     overflow-x: hidden;
   }
   body {
@@ -162,37 +134,43 @@
     font-weight: 700;
   }
   ::selection {
-    background: var(--charcoal);
-    color: var(--ivory);
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Custom cursor — only on fine pointers + no reduced-motion */
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body { cursor: none; }
   }
 }
 
-/* Slow cinematic zoom for hero/banner images */
-@keyframes kenburns {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.16); }
-}
-.animate-kenburns {
-  animation: kenburns 22s ease-out both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-kenburns { animation: none; }
-}
+/* ── Blob shape presets — vary per item, never repeat adjacently ── */
+.blob-a { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; }
+.blob-b { border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%; }
+.blob-c { border-radius: 35% 65% 55% 45% / 60% 30% 70% 40%; }
+.blob-d { border-radius: 50% 50% 70% 30% / 35% 65% 35% 65%; }
+.blob-e { border-radius: 70% 30% 40% 60% / 55% 45% 65% 35%; }
+.blob-f { border-radius: 30% 70% 60% 40% / 70% 30% 50% 50%; }
 
-/* Subtle bounce for the scroll cue */
+/* ── Diagonal clip-path frames — the cut reveals a tinted accent layer ── */
+.clip-a { clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%); }
+.clip-b { clip-path: polygon(0 0, 92% 0, 100% 10%, 100% 100%, 0 100%); }
+.clip-c { clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 12%); }
+
+/* ── Scroll cue bounce ── */
 @keyframes scrollcue {
   0%, 100% { transform: translateY(0); opacity: 0.6; }
   50% { transform: translateY(6px); opacity: 1; }
 }
 .animate-scrollcue { animation: scrollcue 1.8s ease-in-out infinite; }
 
-/* Fills the active showreel dot to show it counting down to the next slide */
+/* ── Showreel progress fill ── */
 @keyframes showreel-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
-/* Thin tracked-out label, used for eyebrows/kickers */
+/* ── Eyebrow label ── */
 .eyebrow {
   font-family: var(--font-sans);
   text-transform: uppercase;
@@ -201,7 +179,7 @@
   font-weight: 600;
 }
 
-/* Soft blur-in text animation (used by SoftBlurInText) */
+/* ── Soft blur-in text ── */
 @keyframes soft-blur-in {
   from {
     opacity: 0;
@@ -231,4 +209,13 @@
     filter: none;
     transform: none;
   }
+}
+
+/* ── Wavy SVG decorative line (used as HR / section divider) ── */
+.wavy-divider {
+  width: 100%;
+  height: 24px;
+  background: none;
+  border: none;
+  overflow: visible;
 }
