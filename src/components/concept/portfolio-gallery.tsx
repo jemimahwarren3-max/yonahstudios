@@ -44,8 +44,8 @@ export function PortfolioGallery() {
             className={cn(
               "rounded-full border px-4 py-2 text-sm transition-colors",
               active === f
-                ? "border-charcoal bg-charcoal text-ivory"
-                : "border-border bg-background text-muted-foreground hover:border-charcoal/40 hover:text-charcoal",
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
             )}
           >
             {f}
@@ -58,7 +58,7 @@ export function PortfolioGallery() {
         className="mt-8 grid gap-x-8 gap-y-10 sm:mt-12 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
-          {visible.map((entry) => (
+          {visible.map((entry, i) => (
             <motion.div
               key={entry.key}
               layout
@@ -68,9 +68,9 @@ export function PortfolioGallery() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
               {entry.kind === "live" ? (
-                <LiveWorkCard project={entry.project} />
+                <LiveWorkCard project={entry.project} index={i} />
               ) : (
-                <ProjectCard project={entry.project} />
+                <ProjectCard project={entry.project} index={i} />
               )}
             </motion.div>
           ))}
