@@ -7,56 +7,73 @@ const year = new Date().getFullYear();
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-charcoal text-ivory">
-      <Container className="py-10 sm:py-14">
-        <div className="grid gap-8 sm:grid-cols-[1fr_auto_auto] sm:gap-12">
-          <div className="flex items-center gap-2.5">
-            <Dove className="h-7 w-7 text-ivory" />
-            <span className="font-heading text-lg font-bold tracking-tight">
-              Yonah Studios
-            </span>
+    <footer className="border-t border-border bg-background">
+      <Container className="py-14 sm:py-20">
+        {/* Top row */}
+        <div className="grid gap-10 sm:grid-cols-[1fr_auto_auto] sm:items-start sm:gap-16">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Dove className="h-7 w-7 text-foreground" />
+              <span className="font-heading text-lg font-bold tracking-tight text-foreground">
+                Yonah Studios
+              </span>
+            </div>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              {site.description}
+            </p>
           </div>
 
+          {/* Nav */}
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative text-sm text-ivory/60 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-ivory/40 after:transition-transform after:duration-300 hover:text-ivory hover:after:scale-x-100"
+                className="relative text-sm text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-foreground/40 after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-4 text-sm">
+          {/* Contact */}
+          <div className="flex flex-col gap-2.5 text-sm">
             <Link
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ivory/60 transition-colors hover:text-ivory"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
               WhatsApp
             </Link>
-            <span className="text-ivory/20">·</span>
             <Link
               href={mailtoLink}
-              className="text-ivory/60 transition-colors hover:text-ivory"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
               Email
             </Link>
-            <span className="text-ivory/20">·</span>
             <Link
               href="/contact"
-              className="text-ivory/60 transition-colors hover:text-ivory"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              Contact
+              Contact form
             </Link>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-ivory/10 pt-6 text-xs text-ivory/30">
-          <p>© {year} Yonah Studios · {site.locations}</p>
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <p className="text-xs text-muted-foreground">
+            © {year} Yonah Studios
+            <span className="mx-2" style={{ color: "oklch(0.86 0.22 134)" }}>
+              ·
+            </span>
+            {site.locations}
+          </p>
+          <p className="text-xs text-muted-foreground/40">
+            Design by Yonah Studios
+          </p>
         </div>
       </Container>
     </footer>
