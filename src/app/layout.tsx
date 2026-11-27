@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { PromoBanner } from "@/components/site/promo-banner";
 import { JsonLd } from "@/components/site/json-ld";
+import { LenisProvider } from "@/components/site/lenis-provider";
+import { Cursor } from "@/components/site/cursor";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -85,11 +87,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <Cursor />
         <JsonLd />
         <PromoBanner />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <LenisProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </LenisProvider>
       </body>
     </html>
   );
