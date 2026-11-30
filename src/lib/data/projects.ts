@@ -287,6 +287,56 @@ export const projects: Project[] = [
     image: "/concepts/atlas-academy.png",
   },
   {
+    slug: "northstar-academy",
+    name: "NorthStar Academy",
+    business: "NorthStar Academy",
+    sector: "Education",
+    discipline: "website",
+    variant: "editorial",
+    categories: ["Websites", "Branding"],
+    summary:
+      "A warm, aspirational primary school website that makes parents want to enrol.",
+    direction:
+      "Deep navy and warm gold with a half-split hero, editorial typography and a welcoming community tone throughout.",
+    deliverables: ["Website design", "Admissions flow", "Faculty pages", "Brand identity"],
+    palette: [
+      { name: "Navy", hex: "#182438" },
+      { name: "Gold", hex: "#c0a052" },
+      { name: "Cream", hex: "#f8f4ee" },
+      { name: "Mist", hex: "#e8ecf0" },
+      { name: "Ink", hex: "#10172a" },
+    ],
+    typography: { heading: "Fraunces", body: "Inter" },
+    art: p("#182438", "#203045", "#f8f4ee", "#c0a052", "#e8ecf0"),
+    tagline: "A brighter beginning. A bolder future.",
+    image: "/concepts/northstar-academy.png",
+  },
+  {
+    slug: "agape-delights",
+    name: "Agape Delights",
+    business: "Agape Delights Bakery",
+    sector: "Food & bakery",
+    discipline: "website",
+    variant: "shop",
+    categories: ["Websites", "Branding"],
+    summary:
+      "A warm bakery website with a full product menu, filtered categories and a simple order-request flow.",
+    direction:
+      "Cream and dark chocolate with editorial product photography, a browseable bakes grid and a friendly collection-or-delivery section.",
+    deliverables: ["Website design", "Menu & product pages", "Order flow", "Brand identity"],
+    palette: [
+      { name: "Cream", hex: "#f5ede0" },
+      { name: "Chocolate", hex: "#2d1a0e" },
+      { name: "Rust", hex: "#8b3a1a" },
+      { name: "Linen", hex: "#ede4d8" },
+      { name: "Stone", hex: "#9a8878" },
+    ],
+    typography: { heading: "Fraunces", body: "Inter" },
+    art: p("#f5ede0", "#ede4d8", "#2d1a0e", "#8b3a1a", "#9a8878"),
+    tagline: "Oven-fresh. Made for your moments.",
+    image: "/concepts/agape-delights.png",
+  },
+  {
     slug: "atelier-form",
     name: "Atelier Form",
     business: "Atelier Form Interiors",
@@ -313,6 +363,32 @@ export const projects: Project[] = [
   },
 
   /* ---------------- GRAPHIC DESIGN (concepts) ---------------- */
+  {
+    slug: "yonah-studios-brand",
+    name: "Yonah Studios",
+    business: "Yonah Studios",
+    sector: "Creative agency",
+    discipline: "graphic",
+    variant: "poster",
+    categories: ["Branding", "Graphic Design", "Social Media"],
+    summary:
+      "In-house brand identity, marketing flyers and social content for Yonah Studios itself.",
+    direction:
+      "Cream base, bold black and electric blue with a clean, confident layout. Flyers and social posts that feel premium without being fussy.",
+    deliverables: ["Brand identity", "Marketing flyers", "Social media posts", "Studio poster"],
+    palette: [
+      { name: "Cream", hex: "#f5f1e8" },
+      { name: "Ink", hex: "#1a1a1a" },
+      { name: "Blue", hex: "#2b5fcc" },
+      { name: "Coral", hex: "#e05a40" },
+      { name: "Mint", hex: "#4ecba0" },
+    ],
+    typography: { heading: "Fraunces", body: "Inter" },
+    art: p("#f5f1e8", "#e8e3d8", "#1a1a1a", "#2b5fcc", "#e05a40"),
+    tagline: "Brand · Web · Social",
+    image: "/concepts/yonah-studios-flyer.png",
+    extraVariants: ["social"],
+  },
   {
     slug: "dos-monos",
     name: "Dos Monos",
