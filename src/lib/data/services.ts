@@ -1,5 +1,5 @@
 export type Service = {
-  slug: "branding" | "web" | "social";
+  slug: "branding" | "web" | "social" | "uiux";
   number: string;
   title: string;
   short: string;
@@ -63,6 +63,23 @@ export const services: Service[] = [
       "Monthly reporting (full management)",
     ],
     accent: "#b2546a",
+  },
+  {
+    slug: "uiux",
+    number: "04",
+    title: "UI/UX Design",
+    short: "User interface and experience design for apps, dashboards, and digital products — Figma-first, ready to hand off to any developer.",
+    description:
+      "We design clear, beautiful interfaces for apps and web products: from early wireframes to polished Figma prototypes. Every screen is built around how real users think and move, so the product looks great and works intuitively.",
+    deliverables: [
+      "Wireframes & user flows",
+      "Mobile app UI design",
+      "Web app & dashboard UI",
+      "Figma prototypes",
+      "UI kits & component libraries",
+      "Developer-ready design handoff",
+    ],
+    accent: "#6b5b8b",
   },
 ];
 

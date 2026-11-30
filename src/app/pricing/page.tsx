@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Palette, Globe, Megaphone, Sparkles } from "lucide-react";
+import { Palette, Globe, Megaphone, Layers } from "lucide-react";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-const icons = { branding: Palette, web: Globe, social: Megaphone } as const;
+const icons = { branding: Palette, web: Globe, social: Megaphone, uiux: Layers } as const;
 
 export default function PricingPage() {
   return (
@@ -49,11 +49,11 @@ export default function PricingPage() {
 
       <section className="py-12 sm:py-16">
         <Container>
-          <div className="grid gap-px overflow-hidden border border-border bg-border lg:grid-cols-3">
+          <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
             {pricingGroups.map((group, i) => {
               const service = services.find((s) => s.slug === group.slug);
               const accent = service?.accent ?? "#c2683f";
-              const Icon = icons[group.slug as keyof typeof icons] ?? Sparkles;
+              const Icon = icons[group.slug as keyof typeof icons] ?? Layers;
               return (
                 <Reveal key={group.slug} delay={i * 0.08}>
                   <div className="flex h-full flex-col bg-background p-8">
