@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/data/projects";
 import { services } from "@/lib/data/services";
+import { blogPosts } from "@/lib/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const now = new Date();
 
-  const staticRoutes = ["", "/services", "/work", "/pricing", "/about", "/contact"].map(
+  const staticRoutes = ["", "/services", "/work", "/pricing", "/about", "/contact", "/blog"].map(
     (path) => ({
       url: `${base}${path}`,
       lastModified: now,
@@ -30,5 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...workRoutes];
+  const blogRoutes = blogPosts.map((p) => ({
+    url: `${base}/blog/${p.slug}`,
+    lastModified: new Date(p.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...workRoutes, ...blogRoutes];
 }

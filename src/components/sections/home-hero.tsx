@@ -179,17 +179,17 @@ export function HomeHero() {
           ref={eyebrowRef}
           className="eyebrow mb-8 text-muted-foreground opacity-0"
         >
-          Brand · Web · Motion — Zimbabwe & South Africa
+          Brand · Social · Web — Zimbabwe & beyond
         </p>
 
         {/* Headline — word-stagger reveal */}
         <h1
           className="font-heading text-[clamp(3rem,8.5vw,8rem)] font-bold leading-[0.9] tracking-[-0.04em] text-foreground"
-          aria-label="We make work that outlasts the brief."
+          aria-label="Make it. Post it. Get found."
         >
-          <WordSplit text="We make work" />
+          <WordSplit text="Make it." />
           <br />
-          <WordSplit text="that outlasts" className="ml-[0.08em]" />
+          <WordSplit text="Post it." className="ml-[0.08em]" />
           <br />
           <span
             className="hero-word inline-block"
@@ -202,7 +202,7 @@ export function HomeHero() {
                 color: "oklch(0.86 0.22 134)",
               }}
             >
-              the brief.
+              Get found.
             </span>
           </span>
         </h1>
@@ -213,31 +213,31 @@ export function HomeHero() {
             ref={subRef}
             className="max-w-sm text-lg leading-relaxed text-muted-foreground opacity-0"
           >
-            Yonah Studios is a remote brand, web and motion studio — crafting
-            work that earns its place and lasts.
+            Yonah Studios designs your brand and makes sure people see it —
+            across print, social, WhatsApp, Google and the web.
           </p>
 
           <div
             ref={ctaRef}
             className="flex flex-wrap items-center gap-4 opacity-0"
           >
-            <a
-              href="#work"
-              className="group relative overflow-hidden bg-foreground px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-colors duration-300 hover:bg-accent hover:text-accent-foreground clip-b"
-            >
-              Selected work
-              <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
-                ↓
-              </span>
-            </a>
             <Link
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
+              className="group relative overflow-hidden bg-foreground px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-colors duration-300 hover:bg-accent hover:text-accent-foreground clip-b"
+            >
+              Book a consultation
+              <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+            <a
+              href="#work"
               className="border border-border px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-foreground"
             >
-              Start a project →
-            </Link>
+              See our work ↓
+            </a>
           </div>
         </div>
 

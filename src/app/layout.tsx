@@ -31,20 +31,21 @@ const siteUrl = "https://www.yonahstudios.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Yonah Studios | Web Design, Branding & Social Media in Zimbabwe & South Africa",
+    default: "Yonah Studios | Brand, Web & Social Media in Zimbabwe",
     template: "%s · Yonah Studios",
   },
   description:
-    "Yonah Studios designs websites, brand identities and social media for businesses in Zimbabwe and South Africa. Remote, affordable and fast. See our work and get a quote today.",
+    "Yonah Studios designs your brand and makes sure people see it — print, social, WhatsApp, Google and the web. Zimbabwe-based, working remotely across Zimbabwe and beyond. Book a free consultation today.",
   keywords: [
     "web design Zimbabwe",
     "website design Zimbabwe",
-    "website design Harare",
     "graphic design Zimbabwe",
-    "branding agency Zimbabwe",
-    "social media management Zimbabwe",
-    "web design South Africa",
+    "branding Zimbabwe",
     "logo design Zimbabwe",
+    "social media management Zimbabwe",
+    "WhatsApp Business setup Zimbabwe",
+    "Google Business Profile Zimbabwe",
+    "content creation Zimbabwe",
     "creative agency Zimbabwe",
     "Yonah Studios",
   ],
@@ -64,15 +65,15 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Yonah Studios",
-    title: "Web Design, Branding & Social Media in Zimbabwe & South Africa",
+    title: "Brand, Web & Social Media in Zimbabwe | Yonah Studios",
     description:
-      "Thoughtful brands, beautiful websites and digital marketing experiences that help businesses stand out and grow.",
+      "Design that gets noticed. Content that gets results. Yonah Studios creates brands, websites and social content for businesses across Zimbabwe.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Design, Branding & Social Media in Zimbabwe & South Africa",
+    title: "Brand, Web & Social Media in Zimbabwe | Yonah Studios",
     description:
-      "Thoughtful brands, beautiful websites and digital marketing experiences that help businesses stand out and grow.",
+      "Design that gets noticed. Content that gets results. Yonah Studios creates brands, websites and social content for businesses across Zimbabwe.",
   },
 };
 

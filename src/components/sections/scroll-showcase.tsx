@@ -74,9 +74,9 @@ export function ScrollShowcase({ id }: { id?: string }) {
               i + 0.4
             );
         }
-
-        return () => mm.revert();
       });
+
+      return () => mm.revert();
     },
     { scope: triggerRef }
   );

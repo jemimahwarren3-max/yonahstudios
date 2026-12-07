@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-const icons = { branding: Palette, web: Globe, social: Megaphone, uiux: Layers } as const;
+const icons = { branding: Palette, social: Megaphone, web: Globe } as const;
 
 export default function PricingPage() {
   return (
@@ -49,7 +49,7 @@ export default function PricingPage() {
 
       <section className="py-12 sm:py-16">
         <Container>
-          <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">
             {pricingGroups.map((group, i) => {
               const service = services.find((s) => s.slug === group.slug);
               const accent = service?.accent ?? "#c2683f";
