@@ -22,6 +22,7 @@ const serviceVisual: Record<string, string> = {
   branding: "fiore",
   web: "sable-and-stone",
   social: "marula-and-co",
+  uiux: "atrium",
 };
 
 const heroPieces: { project: Project; rotate: number; variant?: Variant }[] = [
