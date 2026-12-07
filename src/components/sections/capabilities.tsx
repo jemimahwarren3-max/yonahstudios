@@ -19,11 +19,11 @@ export function Capabilities() {
     <section className="py-24 sm:py-36">
       <Container>
         <div className="mb-16 max-w-xl">
-          <p className="eyebrow mb-4 text-muted-foreground">Three tracks</p>
+          <p className="eyebrow mb-4 text-muted-foreground">What we do</p>
           <h2 className="font-heading text-[clamp(2rem,5vw,4rem)] font-bold leading-[0.95] tracking-tight text-foreground">
-            Create the work.
+            Three disciplines,
             <br />
-            Get it seen.
+            one creative partner.
           </h2>
         </div>
 

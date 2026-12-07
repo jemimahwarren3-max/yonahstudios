@@ -5,8 +5,8 @@ import { Dove } from "@/components/brand/dove";
 import { whatsappLink } from "@/lib/site";
 
 export function FinalCTA({
-  heading = "Make it. Post it. Get found.",
-  text = "Yonah Studios designs your brand and makes sure people see it — across print, social, WhatsApp, Google and the web. Tell us what your business needs.",
+  heading = "Your next chapter deserves a better digital presence.",
+  text = "Tell us about your business and what you want to achieve. We'll help you bring it to life, thoughtfully and beautifully.",
 }: {
   heading?: string;
   text?: string;
@@ -28,7 +28,7 @@ export function FinalCTA({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-background px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground clip-b"
               >
-                Book a consultation →
+                Chat on WhatsApp →
               </a>
               <a
                 href="/contact"

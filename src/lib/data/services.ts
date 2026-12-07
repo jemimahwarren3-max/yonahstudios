@@ -1,5 +1,5 @@
 export type Service = {
-  slug: "branding" | "web" | "social";
+  slug: "branding" | "web" | "social" | "uiux";
   number: string;
   title: string;
   short: string;
@@ -12,79 +12,96 @@ export const services: Service[] = [
   {
     slug: "branding",
     number: "01",
-    title: "Brand & Print",
-    short: "Logo design and brand identity for businesses in Zimbabwe: print-ready pieces that make your business look the part from day one.",
+    title: "Graphic Design & Branding",
+    short: "Logo design and branding for businesses in Zimbabwe and South Africa: identities that feel considered and premium.",
     description:
-      "We design the pieces your business uses every day — from the logo and colour story to business cards, flyers, company profiles and pitch decks. Consistent, considered, and made to work everywhere your customers meet you.",
+      "We shape how a business looks and feels: from the logo and colour story to the everyday pieces that build trust. Thoughtful, consistent, and made to work everywhere your customers meet you.",
     deliverables: [
       "Logo design",
       "Brand identity systems",
       "Business cards",
       "Flyers & posters",
+      "Company profiles",
       "Banners",
       "Receipt book designs",
-      "Company profiles",
       "Pitch decks",
     ],
     accent: "#c2683f",
   },
   {
-    slug: "social",
+    slug: "web",
     number: "02",
-    title: "Content & Social",
-    short: "Social media management in Zimbabwe: coordinated content, WhatsApp Business and Google Business setup so people can find and trust your brand.",
+    title: "Website Design & Development",
+    short: "Website design in Zimbabwe and South Africa: beautiful, fast sites that turn visitors into enquiries.",
     description:
-      "We set up your social pages, WhatsApp Business and Google Business Profile, then keep them active with content that looks like a brand — not just posts. Available as monthly content creation or full management.",
+      "We design and build responsive websites that look expensive and load quickly: from single landing pages to multi-page business sites and simple online stores. Clear structure, elegant motion, and calls to action that convert.",
     deliverables: [
-      "Social media page setup",
-      "WhatsApp Business setup",
+      "Landing pages",
+      "Business & brochure websites",
+      "Multi-page corporate websites",
+      "Ecommerce stores",
+      "Responsive mobile experiences",
       "Google Business Profile setup",
-      "Monthly content creation",
-      "Instagram & Facebook posts",
+    ],
+    accent: "#4f6652",
+  },
+  {
+    slug: "social",
+    number: "03",
+    title: "Social Media & Digital Marketing",
+    short: "Social media management in Zimbabwe and South Africa: coordinated content that makes a feed look like a brand.",
+    description:
+      "We plan and design monthly content that feels consistent and intentional: grids, stories, reels covers and campaigns, so your social presence looks as professional as your business is. Available as content creation or full management.",
+    deliverables: [
+      "Instagram grid & feed design",
+      "Facebook promotional posts",
       "Stories & Reels covers",
+      "Seasonal campaigns",
+      "Monthly content calendars",
       "Caption & hashtag strategy",
-      "Full social media management",
+      "Campaign planning",
+      "Monthly reporting (full management)",
     ],
     accent: "#b2546a",
   },
   {
-    slug: "web",
-    number: "03",
-    title: "Web Presence",
-    short: "Website design in Zimbabwe: fast, mobile-first sites that show up on Google and turn visitors into enquiries.",
+    slug: "uiux",
+    number: "04",
+    title: "UI/UX Design",
+    short: "User interface and experience design for apps, dashboards, and digital products — Figma-first, ready to hand off to any developer.",
     description:
-      "We design and build responsive websites that load quickly and look professional — from single landing pages to full brochure sites. Every site is built for Google from day one: clean structure, clear calls to action, and fast on every device.",
+      "We design clear, beautiful interfaces for apps and web products: from early wireframes to polished Figma prototypes. Every screen is built around how real users think and move, so the product looks great and works intuitively.",
     deliverables: [
-      "Landing pages",
-      "Brochure websites",
-      "Full business websites",
-      "Mobile-first responsive design",
-      "SEO-ready structure",
-      "Google Business Profile setup",
+      "Wireframes & user flows",
+      "Mobile app UI design",
+      "Web app & dashboard UI",
+      "Figma prototypes",
+      "UI kits & component libraries",
+      "Developer-ready design handoff",
     ],
-    accent: "#4f6652",
+    accent: "#6b5b8b",
   },
 ];
 
 export const processSteps = [
   {
     number: "01",
-    title: "Brief",
-    text: "We learn about your business, your customers and the result you want.",
+    title: "Discover",
+    text: "We get to know your business, your customers and what you want to achieve.",
   },
   {
     number: "02",
     title: "Create",
-    text: "We build the brand, content or website, crafted around your goals.",
+    text: "We develop the design, strategy or website, crafted around your goals.",
   },
   {
     number: "03",
-    title: "Publish",
-    text: "We hand it over ready to go — on your channels, in your hands.",
+    title: "Refine",
+    text: "We review your feedback together and make the agreed revisions.",
   },
   {
     number: "04",
-    title: "Get found",
-    text: "With Google, social and WhatsApp all working together, the right people find you.",
+    title: "Deliver",
+    text: "We hand over the finished, polished digital work, ready to use.",
   },
 ];
