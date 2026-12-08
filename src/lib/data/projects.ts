@@ -162,6 +162,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#f7ecef", "#f1dfe6", "#3d3640", "#d47f93", "#cdc3e6"),
     tagline: "Skincare, softly done",
+    image: "/concepts/haneul.png",
   },
   {
     slug: "meridian",
@@ -186,6 +187,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#1f2a3c", "#263349", "#eef0f3", "#c0a062", "#5b6676"),
     tagline: "Built on trust and precision",
+    image: "/concepts/meridian.png",
   },
   {
     slug: "lumen",
@@ -210,6 +212,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#141627", "#1e2138", "#eef1fb", "#3b5bff", "#6fe0c0"),
     tagline: "See the whole picture",
+    image: "/concepts/lumen.png",
   },
   {
     slug: "coraline",
@@ -413,6 +416,7 @@ export const projects: Project[] = [
     art: p("#f3efe6", "#ff2d9b", "#141216", "#2b2bff", "#ffe14d"),
     tagline: "Two monkeys, one great beer",
     extraVariants: ["brand", "poster"],
+    image: "/concepts/dos-monos.png",
   },
   {
     slug: "verve",
@@ -437,6 +441,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#160f20", "#5b21b6", "#efe7ff", "#d6ff3f", "#ff5a36"),
     tagline: "Three days · One sound",
+    image: "/concepts/verve.png",
   },
   {
     slug: "marula-and-co",
@@ -495,6 +500,7 @@ export const projects: Project[] = [
     art: p("#1c1a1a", "#e0612a", "#efe6da", "#e0612a", "#c79a53"),
     tagline: "Cooked over fire",
     extraVariants: ["brand", "social"],
+    image: "/concepts/ember.png",
   },
   {
     slug: "lela",
@@ -519,6 +525,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#f3e7e6", "#e9cdd0", "#4a3a42", "#b893a1", "#caa46f"),
     tagline: "Glow, scheduled",
+    image: "/concepts/lela.png",
   },
   {
     slug: "fiore",
@@ -544,6 +551,7 @@ export const projects: Project[] = [
     art: p("#f1efe2", "#dfe4cf", "#4b5540", "#d98e7f", "#a7b196"),
     tagline: "Tied by hand",
     extraVariants: ["packaging", "social"],
+    image: "/concepts/fiore.png",
   },
   {
     slug: "nova",
@@ -569,6 +577,7 @@ export const projects: Project[] = [
     art: p("#10203a", "#2fd6a6", "#eaf1f8", "#2fd6a6", "#4aa3ff"),
     tagline: "Money, moving forward",
     extraVariants: ["type"],
+    image: "/concepts/nova.png",
   },
   {
     slug: "paramo",
@@ -594,6 +603,7 @@ export const projects: Project[] = [
     art: p("#243b33", "#2e4a40", "#ece6da", "#ef6a30", "#b7c0bd"),
     tagline: "Made for the wild",
     extraVariants: ["brand"],
+    image: "/concepts/paramo.png",
   },
   {
     slug: "bloom",
@@ -618,6 +628,7 @@ export const projects: Project[] = [
     typography: { heading: "Fraunces", body: "Inter" },
     art: p("#faf5ea", "#e9ddc8", "#4a2f26", "#c98b86", "#b8964f"),
     tagline: "Glow, every day",
+    image: "/concepts/bloom.png",
     socialPhotos: [
       "/social/bloom-beauty-1.png",
       "/social/bloom-beauty-2.png",
@@ -652,6 +663,7 @@ export const projects: Project[] = [
     art: p("#f2efe9", "#cfccc5", "#2a2a28", "#2a2a28", "#8c857a"),
     tagline: "Form, with intent",
     extraVariants: ["brand"],
+    image: "/concepts/studio-kin.png",
   },
   {
     slug: "aurelle",
