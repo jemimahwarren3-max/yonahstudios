@@ -7,9 +7,9 @@ const BLOBS = ["blob-a", "blob-c", "blob-e"] as const;
 const OFFSETS = ["mt-0", "mt-10", "mt-4"] as const;
 // Faint tinted fills for each blob
 const FILLS = [
-  "oklch(0.86 0.22 134 / 0.08)",   // lime
-  "oklch(0.72 0.18 220 / 0.08)",   // blue
-  "oklch(0.78 0.16 32 / 0.08)",    // amber
+  "color-mix(in oklch, var(--accent) 10%, transparent)",
+  "color-mix(in oklch, var(--muted-foreground) 10%, transparent)",
+  "color-mix(in oklch, var(--foreground) 6%, transparent)",
 ];
 
 const ICONS = ["✦", "◈", "⬡"] as const;
@@ -63,8 +63,7 @@ export function Capabilities() {
                     className="flex items-center gap-2 text-xs text-muted-foreground"
                   >
                     <span
-                      className="h-px w-3 flex-shrink-0"
-                      style={{ background: "oklch(0.86 0.22 134)" }}
+                      className="h-px w-3 flex-shrink-0 bg-accent"
                       aria-hidden
                     />
                     {d}

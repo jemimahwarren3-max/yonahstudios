@@ -168,10 +168,7 @@ export function HomeHero() {
           >
             <span
               className="hero-word-inner"
-              style={{
-                display: "inline-block",
-                color: "oklch(0.86 0.22 134)",
-              }}
+              style={{ display: "inline-block", color: "var(--accent)" }}
             >
               the brief.
             </span>
@@ -194,18 +191,16 @@ export function HomeHero() {
           >
             <a
               href="#work"
-              className="group relative overflow-hidden bg-foreground px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-colors duration-300 hover:bg-accent hover:text-accent-foreground clip-b"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-opacity duration-300 hover:opacity-80"
             >
               Selected work
-              <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
-                ↓
-              </span>
+              <span className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
             <Link
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-border px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-foreground"
             >
               Start a project →
             </Link>
