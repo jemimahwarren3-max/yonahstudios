@@ -3,9 +3,6 @@ import Image from "next/image";
 import { ProjectVisual } from "./project-visual";
 import type { Project } from "@/lib/data/projects";
 
-// Blob shapes vary per card — never two adjacent items share one
-const BLOBS = ["blob-b", "blob-d", "blob-f", "blob-a", "blob-c", "blob-e"] as const;
-
 export function ProjectCard({
   project,
   index = 0,
@@ -13,39 +10,23 @@ export function ProjectCard({
   project: Project;
   index?: number;
 }) {
-  const blob = BLOBS[index % BLOBS.length];
-  const rotation = [-2, 1.5, -1, 2, -1.5, 1][index % 6];
-
   return (
     <Link
       href={`/work/${project.slug}`}
       className="group flex flex-col"
       aria-label={`${project.name}, a ${project.sector} concept project`}
     >
-      {/* Blob-shaped image container */}
-      <div
-        className={`relative overflow-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 ${blob}`}
-        style={{
-          aspectRatio: "4/5",
-          transform: `rotate(${rotation}deg)`,
-        }}
-      >
+      <div className="relative aspect-[4/5] overflow-hidden bg-muted transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
         {project.image ? (
           <Image
             src={project.image}
             alt={`${project.name} — ${project.sector}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-            style={{
-              transform: `scale(1.25) rotate(${-rotation}deg)`,
-            }}
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         ) : (
-          <div
-            className="h-full w-full"
-            style={{ transform: `scale(1.15) rotate(${-rotation}deg)` }}
-          >
+          <div className="h-full w-full">
             <ProjectVisual project={project} />
           </div>
         )}

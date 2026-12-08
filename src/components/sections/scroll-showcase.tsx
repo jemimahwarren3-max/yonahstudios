@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -75,8 +75,6 @@ export function ScrollShowcase({ id }: { id?: string }) {
             );
         }
       });
-
-      return () => mm.revert();
     },
     { scope: triggerRef }
   );
@@ -191,38 +189,23 @@ export function ScrollShowcase({ id }: { id?: string }) {
       {/* Mobile: plain stacked list */}
       <div className="flex flex-col gap-20 px-5 py-20 md:hidden">
         {showcaseItems.map((item, i) => {
-          const blobClasses = ["blob-a", "blob-b", "blob-c", "blob-d", "blob-e", "blob-f"];
           return (
             <div key={item.name} className="flex flex-col gap-6">
               {/* Image */}
-              <div className="relative" style={{ aspectRatio: "4/3" }}>
-                <div
-                  aria-hidden
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: PANELS[i % PANELS.length],
-                  }}
-                  className={blobClasses[i % blobClasses.length]}
-                />
-                <div
-                  className={`relative h-full w-full overflow-hidden ${blobClasses[i % blobClasses.length]}`}
-                >
-                  {item.image ? (
-                    <Image
-                      src={item.image}
-                      alt={`${item.name} — ${item.sector}`}
-                      fill
-                      sizes="100vw"
-                      className="object-cover object-top"
-                      style={{ transform: "scale(1.2)" }}
-                    />
-                  ) : item.project ? (
-                    <div className="h-full w-full">
-                      <ProjectVisual project={item.project} />
-                    </div>
-                  ) : null}
-                </div>
+              <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={`${item.name} — ${item.sector}`}
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-top"
+                  />
+                ) : item.project ? (
+                  <div className="h-full w-full">
+                    <ProjectVisual project={item.project} />
+                  </div>
+                ) : null}
               </div>
 
               {/* Text */}
