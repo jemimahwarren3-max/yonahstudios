@@ -5,7 +5,7 @@ export const site = {
   tagline: "Design that gets noticed. Content that gets results.",
   description:
     "Yonah Studios designs your brand and makes sure people see it — across print, social, WhatsApp, Google and the web. Zimbabwe-based, working remotely across Zimbabwe and beyond.",
-  email: "yonahmartinez30@gmail.com",
+  email: "contact@yonahstudios.com",
   // Display + raw (digits only) for wa.me / tel: links
   phoneDisplay: "+263 77 672 7967",
   phoneRaw: "263776727967",
