@@ -12,16 +12,19 @@ import { getProject } from "@/lib/data/projects";
 import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Web Design, Branding & Social Media Services",
+  title: "Brand, Web, Ads & Social Media Services",
   description:
-    "Website design, graphic design & branding, and social media management for businesses in Zimbabwe and South Africa. Clear pricing, remote delivery.",
+    "Brand strategy, website design, SEO, paid advertising, social media management and content creation for growing businesses in Zimbabwe, South Africa and worldwide.",
   alternates: { canonical: "/services" },
 };
 
 const serviceVisual: Record<string, string> = {
   branding: "fiore",
   web: "sable-and-stone",
+  seo: "lumen",
+  ads: "nova",
   social: "marula-and-co",
+  content: "verve",
   uiux: "atrium",
 };
 
@@ -39,12 +42,13 @@ export default function ServicesPage() {
           <Reveal className="max-w-4xl">
             <Eyebrow>Services</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              Everything your business needs to be seen beautifully.
+              Brand, web, ads and social media for growing businesses.
             </h1>
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              From thoughtful brand identities to beautiful websites and
-              digital campaigns, we create the visual and digital foundations
-              that help businesses make their mark.
+              We start by studying your business, your customers and your
+              competitors. Then we build your brand, website and marketing
+              around what we learn. Based in Zimbabwe, working with clients
+              in Zimbabwe, South Africa and worldwide, remotely.
             </p>
             <div className="mt-9">
               <ButtonLink href={whatsappLink()} external>

@@ -1,5 +1,5 @@
 export type Service = {
-  slug: "branding" | "web" | "social" | "uiux";
+  slug: "branding" | "web" | "seo" | "ads" | "social" | "content" | "uiux";
   number: string;
   title: string;
   short: string;
@@ -12,18 +12,18 @@ export const services: Service[] = [
   {
     slug: "branding",
     number: "01",
-    title: "Graphic Design & Branding",
+    title: "Brand Strategy & Rebranding",
     short: "Logo design and branding for businesses in Zimbabwe and South Africa: identities that feel considered and premium.",
     description:
-      "We shape how a business looks and feels: from the logo and colour story to the everyday pieces that build trust. Thoughtful, consistent, and made to work everywhere your customers meet you.",
+      "We study your business and rebuild your identity: logo, colours, typography, and a brand guide your team can use.",
     deliverables: [
       "Logo design",
       "Brand identity systems",
+      "Colour & typography guides",
       "Business cards",
       "Flyers & posters",
       "Company profiles",
       "Banners",
-      "Receipt book designs",
       "Pitch decks",
     ],
     accent: "#c2683f",
@@ -31,10 +31,10 @@ export const services: Service[] = [
   {
     slug: "web",
     number: "02",
-    title: "Website Design & Development",
+    title: "Website Design, Build & Rebuild",
     short: "Website design in Zimbabwe and South Africa: beautiful, fast sites that turn visitors into enquiries.",
     description:
-      "We design and build responsive websites that look expensive and load quickly: from single landing pages to multi-page business sites and simple online stores. Clear structure, elegant motion, and calls to action that convert.",
+      "New websites and full rebuilds, from landing pages and business sites to multi-page company sites and online stores. Built to load fast and work well on phones.",
     deliverables: [
       "Landing pages",
       "Business & brochure websites",
@@ -46,31 +46,81 @@ export const services: Service[] = [
     accent: "#4f6652",
   },
   {
-    slug: "social",
+    slug: "seo",
     number: "03",
-    title: "Social Media & Digital Marketing",
+    title: "SEO",
+    short: "Keyword research, on-page optimisation and technical fixes so customers searching on Google can find you.",
+    description:
+      "Keyword research, on-page optimisation, and technical fixes, so customers searching on Google can find you.",
+    deliverables: [
+      "Keyword research",
+      "On-page optimisation",
+      "Technical SEO audit & fixes",
+      "Meta titles & descriptions",
+      "Schema markup",
+      "Google Search Console setup",
+    ],
+    accent: "#2a7a5a",
+  },
+  {
+    slug: "ads",
+    number: "04",
+    title: "Paid Advertising",
+    short: "Paid campaigns on Meta, Google & TikTok — planned, set up, run and optimised, with clear reporting on what each campaign brings in.",
+    description:
+      "We plan, set up, run and optimise paid campaigns on Meta, Google & TikTok, and report on what each campaign brings in.",
+    deliverables: [
+      "Campaign strategy & planning",
+      "Meta (Facebook & Instagram) ads",
+      "Google ads",
+      "TikTok ads",
+      "Ad creative design",
+      "Monthly performance reports",
+    ],
+    accent: "#3a5f9a",
+  },
+  {
+    slug: "social",
+    number: "05",
+    title: "Social Media Management",
     short: "Social media management in Zimbabwe and South Africa: coordinated content that makes a feed look like a brand.",
     description:
-      "We plan and design monthly content that feels consistent and intentional: grids, stories, reels covers and campaigns, so your social presence looks as professional as your business is. Available as content creation or full management.",
+      "Content planning, post design, captions, Stories and Reels covers, and monthly posting schedules for Instagram and Facebook.",
     deliverables: [
       "Instagram grid & feed design",
       "Facebook promotional posts",
       "Stories & Reels covers",
-      "Seasonal campaigns",
+      "Captions & hashtag strategy",
       "Monthly content calendars",
-      "Caption & hashtag strategy",
       "Campaign planning",
       "Monthly reporting (full management)",
     ],
     accent: "#b2546a",
   },
   {
+    slug: "content",
+    number: "06",
+    title: "Content Creation",
+    short: "Posts, flyers, posters and short videos for your campaigns and seasonal promotions.",
+    description:
+      "Posts, flyers, posters and short videos for your campaigns and seasonal promotions.",
+    deliverables: [
+      "Social media posts",
+      "Flyers & posters",
+      "Short-form video",
+      "Seasonal campaign assets",
+      "Email graphics",
+      "Promotional banners",
+    ],
+    accent: "#9a6b2a",
+  },
+  {
     slug: "uiux",
-    number: "04",
+    number: "07",
     title: "UI/UX Design",
     short: "User interface and experience design for apps, dashboards, and digital products — Figma-first, ready to hand off to any developer.",
     description:
-      "We design clear, beautiful interfaces for apps and web products: from early wireframes to polished Figma prototypes. Every screen is built around how real users think and move, so the product looks great and works intuitively.",
+      "Wireframes, user flows, app screens and web dashboards, designed in Figma.",
     deliverables: [
       "Wireframes & user flows",
       "Mobile app UI design",
