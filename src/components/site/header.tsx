@@ -9,6 +9,7 @@ import { Logo } from "@/components/brand/logo";
 import { nav, whatsappLink } from "@/lib/site";
 import { PROMO_ACTIVE } from "@/lib/promo";
 import { cn } from "@/lib/utils";
+import { ThemeSwitcher } from "@/components/site/theme-switcher";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -62,13 +63,14 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* CTA with diagonal clip */}
-        <div className="hidden md:block">
+        {/* Theme switcher + CTA */}
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeSwitcher />
           <Link
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="clip-b inline-flex items-center gap-2 bg-accent px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[0.06em] text-accent-foreground transition-opacity duration-200 hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-background transition-opacity duration-200 hover:opacity-80"
           >
             Start a Project
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>

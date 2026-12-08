@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Geist_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
@@ -7,22 +11,24 @@ import { PromoBanner } from "@/components/site/promo-banner";
 import { JsonLd } from "@/components/site/json-ld";
 import { LenisProvider } from "@/components/site/lenis-provider";
 import { Cursor } from "@/components/site/cursor";
+import { ThemeProvider } from "@/components/site/theme-provider";
 
-const inter = Inter({
-  variable: "--font-sans",
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -78,24 +84,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#1a1512",
+  themeColor: "#F6F5F1",
 };
+
+const themeInitScript = `(function(){try{var s=localStorage.getItem('yonah-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Cursor />
-        <JsonLd />
-        <PromoBanner />
-        <LenisProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </LenisProvider>
+        <ThemeProvider>
+          <Cursor />
+          <JsonLd />
+          <PromoBanner />
+          <LenisProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </LenisProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

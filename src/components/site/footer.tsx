@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Dove } from "@/components/brand/dove";
 import { Container } from "./container";
 import { nav, site, whatsappLink, mailtoLink } from "@/lib/site";
+import { StudioClock } from "@/components/site/studio-clock";
 
 const year = new Date().getFullYear();
 
@@ -66,14 +67,10 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
           <p className="text-xs text-muted-foreground">
             © {year} Yonah Studios
-            <span className="mx-2" style={{ color: "oklch(0.86 0.22 134)" }}>
-              ·
-            </span>
+            <span className="mx-2 text-accent">·</span>
             {site.locations}
           </p>
-          <p className="text-xs text-muted-foreground/40">
-            Design by Yonah Studios
-          </p>
+          <StudioClock />
         </div>
       </Container>
     </footer>
