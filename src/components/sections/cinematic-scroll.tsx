@@ -11,12 +11,6 @@ const TOTAL_FRAMES = 301;
 const TIER1_FRAMES = 30;
 const BATCH_SIZE = 15;
 
-// Act milestones (0-indexed)
-const ACT1_END = 83;    // frame 84
-const ACT2_START = 101; // frame 102
-const ACT2_END = 198;   // frame 199
-const ACT3_START = 216; // frame 217
-
 function frameSrc(n: number) {
   return `/frames/frame_${String(n).padStart(4, "0")}.webp`;
 }
@@ -33,27 +27,18 @@ export function CinematicScroll() {
   const [loaded, setLoaded] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // Draw a specific frame index onto canvas
   const drawFrame = useCallback((index: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const img = imagesRef.current[index];
+    let img = imagesRef.current[index];
+
     if (!img) {
-      // Fallback: find nearest loaded frame
-      let nearest = index;
+      // Find nearest loaded frame
       for (let d = 1; d < TOTAL_FRAMES; d++) {
-        if (index - d >= 0 && imagesRef.current[index - d]) {
-          nearest = index - d;
-          break;
-        }
-        if (index + d < TOTAL_FRAMES && imagesRef.current[index + d]) {
-          nearest = index + d;
-          break;
-        }
+        if (index - d >= 0 && imagesRef.current[index - d]) { img = imagesRef.current[index - d]; break; }
+        if (index + d < TOTAL_FRAMES && imagesRef.current[index + d]) { img = imagesRef.current[index + d]; break; }
       }
-      if (nearest === index) return;
-      drawFrame(nearest);
-      return;
+      if (!img) return;
     }
 
     const ctx = canvas.getContext("2d");
@@ -64,20 +49,15 @@ export function CinematicScroll() {
     const ch = canvas.height / dpr;
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
-
-    // object-fit: cover math
     const scale = Math.max(cw / iw, ch / ih);
     const sw = iw * scale;
     const sh = ih * scale;
-    const sx = (cw - sw) / 2;
-    const sy = (ch - sh) / 2;
 
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, sx * dpr, sy * dpr, sw * dpr, sh * dpr);
+    ctx.drawImage(img, ((cw - sw) / 2) * dpr, ((ch - sh) / 2) * dpr, sw * dpr, sh * dpr);
   }, []);
 
-  // Resize canvas with DPR
   const resizeCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -89,7 +69,6 @@ export function CinematicScroll() {
     drawFrame(Math.round(frameObjRef.current.frame));
   }, [drawFrame]);
 
-  // Load a single image
   function loadImage(index: number): Promise<void> {
     return new Promise((resolve) => {
       if (imagesRef.current[index]) { resolve(); return; }
@@ -101,35 +80,25 @@ export function CinematicScroll() {
   }
 
   useEffect(() => {
-    // Tier 1: load first 30 frames, paint frame 1 immediately
-    const tier1Indices = Array.from({ length: TIER1_FRAMES }, (_, i) => i);
-    let loaded1 = 0;
-
+    const tier1 = Array.from({ length: TIER1_FRAMES }, (_, i) => i);
+    let n = 0;
     const loadTier1 = async () => {
       await Promise.all(
-        tier1Indices.map((i) =>
+        tier1.map((i) =>
           loadImage(i).then(() => {
-            loaded1++;
-            setProgress(Math.round((loaded1 / TIER1_FRAMES) * 100));
-            if (loaded1 === 1) drawFrame(0);
+            n++;
+            setProgress(Math.round((n / TIER1_FRAMES) * 100));
+            if (n === 1) drawFrame(0);
           })
         )
       );
       setLoaded(true);
-
-      // Tier 2: background batch loading
-      const remaining = Array.from(
-        { length: TOTAL_FRAMES - TIER1_FRAMES },
-        (_, i) => TIER1_FRAMES + i
-      );
-      for (let i = 0; i < remaining.length; i += BATCH_SIZE) {
-        const batch = remaining.slice(i, i + BATCH_SIZE);
-        await Promise.all(batch.map(loadImage));
+      const rest = Array.from({ length: TOTAL_FRAMES - TIER1_FRAMES }, (_, i) => TIER1_FRAMES + i);
+      for (let i = 0; i < rest.length; i += BATCH_SIZE) {
+        await Promise.all(rest.slice(i, i + BATCH_SIZE).map(loadImage));
       }
     };
-
     loadTier1();
-
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
     return () => window.removeEventListener("resize", resizeCanvas);
@@ -138,9 +107,15 @@ export function CinematicScroll() {
   useEffect(() => {
     if (!loaded) return;
 
-    const ctx = gsap.context(() => {
-      const proxy = frameObjRef.current;
+    // Let Lenis settle before registering ScrollTrigger instances
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
 
+    const proxy = frameObjRef.current;
+
+    const ctx = gsap.context(() => {
+      // Frame scrub — scrub: true because Lenis already handles momentum
       gsap.to(proxy, {
         frame: TOTAL_FRAMES - 1,
         ease: "none",
@@ -148,9 +123,10 @@ export function CinematicScroll() {
           trigger: "#cinematic-scroll-wrapper",
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.6,
+          scrub: true,
+          invalidateOnRefresh: true,
           onUpdate: () => {
-            const idx = Math.round(proxy.frame);
+            const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(proxy.frame)));
             if (idx === lastDrawnRef.current) return;
             lastDrawnRef.current = idx;
             if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -159,26 +135,35 @@ export function CinematicScroll() {
         },
       });
 
-      // Act 1 — headline
+      // ── Scroll cue fades out immediately ──
+      gsap.to("#scroll-cue", {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: "#cinematic-scroll-wrapper",
+          start: "3% top",
+          end: "8% top",
+          scrub: true,
+        },
+      });
+
+      // ── ACT 1 (0–30%): The problem — most businesses are invisible ──
       gsap.fromTo(
         "#act1-text",
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.4,
           scrollTrigger: {
             trigger: "#cinematic-scroll-wrapper",
             start: "5% top",
-            end: "15% top",
+            end: "14% top",
             scrub: true,
-            toggleActions: "play none none reverse",
           },
         }
       );
       gsap.to("#act1-text", {
         opacity: 0,
-        y: -24,
+        y: -20,
         scrollTrigger: {
           trigger: "#cinematic-scroll-wrapper",
           start: "26% top",
@@ -187,18 +172,17 @@ export function CinematicScroll() {
         },
       });
 
-      // Act 2 — slam in
+      // ── ACT 2 (34–66%): The breakthrough — what Yonah does ──
       gsap.fromTo(
         "#act2-text",
-        { opacity: 0, scale: 1.15 },
+        { opacity: 0, scale: 1.08 },
         {
           opacity: 1,
           scale: 1,
-          duration: 0.3,
           scrollTrigger: {
             trigger: "#cinematic-scroll-wrapper",
             start: "36% top",
-            end: "44% top",
+            end: "46% top",
             scrub: true,
           },
         }
@@ -213,10 +197,10 @@ export function CinematicScroll() {
         },
       });
 
-      // Act 3 — fade in studio lockup + CTA
+      // ── ACT 3 (72–100%): Yonah Studios reveal + CTA ──
       gsap.fromTo(
         "#act3-text",
-        { opacity: 0, y: 32 },
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
@@ -228,20 +212,10 @@ export function CinematicScroll() {
           },
         }
       );
-
-      // Scroll cue
-      gsap.to("#scroll-cue", {
-        opacity: 0,
-        scrollTrigger: {
-          trigger: "#cinematic-scroll-wrapper",
-          start: "3% top",
-          end: "8% top",
-          scrub: true,
-        },
-      });
     });
 
     return () => {
+      clearTimeout(timer);
       ctx.revert();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
@@ -270,7 +244,6 @@ export function CinematicScroll() {
         style={{ height: "500vh" }}
         className="relative"
       >
-        {/* Sticky canvas */}
         <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
           <canvas ref={canvasRef} className="block" />
 
@@ -280,62 +253,86 @@ export function CinematicScroll() {
             className="pointer-events-none absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
           >
             <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
-              Scroll to investigate
+              Scroll
             </span>
             <div className="h-8 w-px animate-pulse bg-gradient-to-b from-white/30 to-transparent" />
           </div>
 
-          {/* Act 1 */}
+          {/* ── ACT 1 ── The problem */}
           <div
             id="act1-text"
             className="pointer-events-none absolute left-[8vw] top-1/2 -translate-y-1/2"
             style={{ opacity: 0 }}
           >
-            <p className="max-w-[40vw] font-heading text-[clamp(2rem,5vw,5rem)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-2xl">
-              Most brands blend into the noise.
+            {/* Location tag */}
+            <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+              ZW · ZA · Remote
+            </p>
+            {/* Problem headline */}
+            <p className="max-w-[42vw] font-heading text-[clamp(1.9rem,4.5vw,4.5rem)] font-bold leading-[1] tracking-tight text-white drop-shadow-2xl">
+              Most businesses here are invisible online.
+            </p>
+            {/* Specific, honest body */}
+            <p className="mt-5 max-w-[32vw] text-sm leading-relaxed text-white/50">
+              Not because the work isn&apos;t good.
+              <br />
+              Because the brand, the website and the content
+              <br />
+              aren&apos;t doing their job.
             </p>
           </div>
 
-          {/* Act 2 */}
+          {/* ── ACT 2 ── What Yonah does */}
           <div
             id="act2-text"
             className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{ opacity: 0 }}
           >
-            <p className="font-heading text-[clamp(3rem,8vw,8rem)] font-bold leading-[0.9] tracking-tight text-white drop-shadow-2xl">
-              We build
-              <br />
-              the anomaly.
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+              What we do
             </p>
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
-              Branding · Web · 3D Motion
+            <p className="mt-4 font-heading text-[clamp(2.8rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-tight text-white drop-shadow-2xl">
+              We fix that.
+            </p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/50">
+              Brand identity, web design, paid advertising,
+              <br />
+              and social content — built to work together.
+            </p>
+            <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.22em] text-white/30">
+              Identity · Web · Paid Media · Social
             </p>
           </div>
 
-          {/* Act 3 */}
+          {/* ── ACT 3 ── Yonah Studios reveal */}
           <div
             id="act3-text"
             className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{ opacity: 0 }}
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
-              Yonah Studios
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+              Yonah Studios · Zimbabwe & South Africa
             </p>
-            <p className="mt-4 font-heading text-[clamp(2.5rem,6vw,6rem)] font-bold leading-[0.9] tracking-tight text-white">
-              Your next chapter.
+            <p className="mt-5 font-heading text-[clamp(2.2rem,5.5vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-2xl">
+              A studio for businesses
               <br />
-              Beautifully built.
+              that mean business.
             </p>
-            <div className="pointer-events-auto mt-10 flex flex-col items-center gap-4 sm:flex-row">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/45">
+              Brand, web and paid media.
+              <br />
+              Done properly, from Zimbabwe.
+            </p>
+            <div className="pointer-events-auto mt-10 flex flex-col items-center gap-3 sm:flex-row">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:border-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:border-white"
               >
-                View selected work →
+                View our work →
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-black transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-black transition-opacity hover:opacity-80"
               >
                 Start a project →
               </Link>
