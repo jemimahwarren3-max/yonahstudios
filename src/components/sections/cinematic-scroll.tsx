@@ -17,9 +17,7 @@ function frameSrc(n: number) {
 
 export function CinematicScroll() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>(
-    new Array(TOTAL_FRAMES).fill(null)
-  );
+  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
   const frameObjRef = useRef({ frame: 0 });
   const rafRef = useRef<number | null>(null);
   const lastDrawnRef = useRef(-1);
@@ -31,19 +29,15 @@ export function CinematicScroll() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let img = imagesRef.current[index];
-
     if (!img) {
-      // Find nearest loaded frame
       for (let d = 1; d < TOTAL_FRAMES; d++) {
         if (index - d >= 0 && imagesRef.current[index - d]) { img = imagesRef.current[index - d]; break; }
         if (index + d < TOTAL_FRAMES && imagesRef.current[index + d]) { img = imagesRef.current[index + d]; break; }
       }
       if (!img) return;
     }
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = canvas.width / dpr;
     const ch = canvas.height / dpr;
@@ -52,7 +46,6 @@ export function CinematicScroll() {
     const scale = Math.max(cw / iw, ch / ih);
     const sw = iw * scale;
     const sh = ih * scale;
-
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, ((cw - sw) / 2) * dpr, ((ch - sh) / 2) * dpr, sw * dpr, sh * dpr);
@@ -83,15 +76,11 @@ export function CinematicScroll() {
     const tier1 = Array.from({ length: TIER1_FRAMES }, (_, i) => i);
     let n = 0;
     const loadTier1 = async () => {
-      await Promise.all(
-        tier1.map((i) =>
-          loadImage(i).then(() => {
-            n++;
-            setProgress(Math.round((n / TIER1_FRAMES) * 100));
-            if (n === 1) drawFrame(0);
-          })
-        )
-      );
+      await Promise.all(tier1.map((i) => loadImage(i).then(() => {
+        n++;
+        setProgress(Math.round((n / TIER1_FRAMES) * 100));
+        if (n === 1) drawFrame(0);
+      })));
       setLoaded(true);
       const rest = Array.from({ length: TOTAL_FRAMES - TIER1_FRAMES }, (_, i) => TIER1_FRAMES + i);
       for (let i = 0; i < rest.length; i += BATCH_SIZE) {
@@ -107,15 +96,19 @@ export function CinematicScroll() {
   useEffect(() => {
     if (!loaded) return;
 
-    // Let Lenis settle before registering ScrollTrigger instances
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
+    // Respect prefers-reduced-motion — show static first frame + all copy visible
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      drawFrame(0);
+      const el = document.getElementById("act1-text");
+      if (el) el.style.opacity = "1";
+      return;
+    }
 
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
     const proxy = frameObjRef.current;
 
     const ctx = gsap.context(() => {
-      // Frame scrub — scrub: true because Lenis already handles momentum
       gsap.to(proxy, {
         frame: TOTAL_FRAMES - 1,
         ease: "none",
@@ -135,83 +128,31 @@ export function CinematicScroll() {
         },
       });
 
-      // ── Scroll cue fades out immediately ──
-      gsap.to("#scroll-cue", {
-        opacity: 0,
-        scrollTrigger: {
-          trigger: "#cinematic-scroll-wrapper",
-          start: "3% top",
-          end: "8% top",
-          scrub: true,
-        },
+      // Act 1 — the problem
+      gsap.fromTo("#act1-text", { opacity: 0, y: 20 }, {
+        opacity: 1, y: 0,
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "5% top", end: "14% top", scrub: true },
       });
-
-      // ── ACT 1 (0–30%): The problem — most businesses are invisible ──
-      gsap.fromTo(
-        "#act1-text",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          scrollTrigger: {
-            trigger: "#cinematic-scroll-wrapper",
-            start: "5% top",
-            end: "14% top",
-            scrub: true,
-          },
-        }
-      );
       gsap.to("#act1-text", {
-        opacity: 0,
-        y: -20,
-        scrollTrigger: {
-          trigger: "#cinematic-scroll-wrapper",
-          start: "26% top",
-          end: "32% top",
-          scrub: true,
-        },
+        opacity: 0, y: -20,
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "26% top", end: "32% top", scrub: true },
       });
 
-      // ── ACT 2 (34–66%): The breakthrough — what Yonah does ──
-      gsap.fromTo(
-        "#act2-text",
-        { opacity: 0, scale: 1.08 },
-        {
-          opacity: 1,
-          scale: 1,
-          scrollTrigger: {
-            trigger: "#cinematic-scroll-wrapper",
-            start: "36% top",
-            end: "46% top",
-            scrub: true,
-          },
-        }
-      );
+      // Act 2 — what Yonah does
+      gsap.fromTo("#act2-text", { opacity: 0, scale: 1.08 }, {
+        opacity: 1, scale: 1,
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "36% top", end: "46% top", scrub: true },
+      });
       gsap.to("#act2-text", {
         opacity: 0,
-        scrollTrigger: {
-          trigger: "#cinematic-scroll-wrapper",
-          start: "62% top",
-          end: "68% top",
-          scrub: true,
-        },
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "62% top", end: "68% top", scrub: true },
       });
 
-      // ── ACT 3 (72–100%): Yonah Studios reveal + CTA ──
-      gsap.fromTo(
-        "#act3-text",
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          scrollTrigger: {
-            trigger: "#cinematic-scroll-wrapper",
-            start: "74% top",
-            end: "84% top",
-            scrub: true,
-          },
-        }
-      );
+      // Act 3 — the reveal
+      gsap.fromTo("#act3-text", { opacity: 0, y: 28 }, {
+        opacity: 1, y: 0,
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "74% top", end: "84% top", scrub: true },
+      });
     });
 
     return () => {
@@ -223,74 +164,49 @@ export function CinematicScroll() {
 
   return (
     <>
-      {/* Preloader */}
       {!loaded && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/30">
             {String(progress).padStart(2, "0")}%
           </p>
           <div className="mt-4 h-px w-32 bg-white/10">
-            <div
-              className="h-full bg-white/60 transition-all duration-150"
-              style={{ width: `${progress}%` }}
-            />
+            <div className="h-full bg-white/60 transition-all duration-150" style={{ width: `${progress}%` }} />
           </div>
         </div>
       )}
 
-      {/* 500vh scroll container */}
-      <div
-        id="cinematic-scroll-wrapper"
-        style={{ height: "500vh" }}
-        className="relative"
-      >
+      <div id="cinematic-scroll-wrapper" style={{ height: "500vh" }} className="relative">
         <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
           <canvas ref={canvasRef} className="block" />
 
-          {/* Scroll cue */}
-          <div
-            id="scroll-cue"
-            className="pointer-events-none absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
-          >
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
-              Scroll
-            </span>
-            <div className="h-8 w-px animate-pulse bg-gradient-to-b from-white/30 to-transparent" />
-          </div>
-
-          {/* ── ACT 1 ── The problem */}
+          {/* Act 1 — left-anchored, responsive */}
           <div
             id="act1-text"
-            className="pointer-events-none absolute left-[8vw] top-1/2 -translate-y-1/2"
+            className="pointer-events-none absolute left-[6vw] top-1/2 -translate-y-1/2 max-w-[90vw] sm:max-w-[48vw] lg:max-w-[42vw]"
             style={{ opacity: 0 }}
           >
-            {/* Location tag */}
-            <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+            <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
               ZW · ZA · Remote
             </p>
-            {/* Problem headline */}
-            <p className="max-w-[42vw] font-heading text-[clamp(1.9rem,4.5vw,4.5rem)] font-bold leading-[1] tracking-tight text-white drop-shadow-2xl">
+            <p className="font-heading text-[clamp(1.6rem,4vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-white drop-shadow-2xl">
               Most businesses here are invisible online.
             </p>
-            {/* Specific, honest body */}
-            <p className="mt-5 max-w-[32vw] text-sm leading-relaxed text-white/50">
+            <p className="mt-5 text-sm leading-relaxed text-white/50 max-w-[80vw] sm:max-w-none">
               Not because the work isn&apos;t good.
-              <br />
+              <br className="hidden sm:block" />
               Because the brand, the website and the content
-              <br />
+              <br className="hidden sm:block" />
               aren&apos;t doing their job.
             </p>
           </div>
 
-          {/* ── ACT 2 ── What Yonah does */}
+          {/* Act 2 — centred */}
           <div
             id="act2-text"
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
-              What we do
-            </p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">What we do</p>
             <p className="mt-4 font-heading text-[clamp(2.8rem,7vw,7.5rem)] font-bold leading-[0.9] tracking-tight text-white drop-shadow-2xl">
               We fix that.
             </p>
@@ -304,16 +220,16 @@ export function CinematicScroll() {
             </p>
           </div>
 
-          {/* ── ACT 3 ── Yonah Studios reveal */}
+          {/* Act 3 — centred reveal */}
           <div
             id="act3-text"
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
             style={{ opacity: 0 }}
           >
             <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
               Yonah Studios · Zimbabwe & South Africa
             </p>
-            <p className="mt-5 font-heading text-[clamp(2.2rem,5.5vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-2xl">
+            <p className="mt-5 font-heading text-[clamp(2rem,5.5vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-2xl">
               A studio for businesses
               <br />
               that mean business.

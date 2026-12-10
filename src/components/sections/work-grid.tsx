@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ProjectVisual } from "@/components/concept/project-visual";
 import { showcaseItems } from "@/lib/data/showcase";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 type Filter = "all" | "live" | "concept";
 
@@ -16,6 +22,9 @@ const filters: { id: Filter; label: string; count: number }[] = [
 
 export function WorkGrid() {
   const [active, setActive] = useState<Filter>("all");
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const visible = showcaseItems.filter((item) => {
     if (active === "live") return item.external;
@@ -23,15 +32,52 @@ export function WorkGrid() {
     return true;
   });
 
+  useGSAP(() => {
+    if (!headingRef.current || !gridRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // SplitText on heading — chars stagger in
+    const split = new SplitText(headingRef.current, { type: "chars" });
+    gsap.from(split.chars, {
+      opacity: 0,
+      y: 18,
+      rotateX: -35,
+      duration: 0.55,
+      stagger: 0.012,
+      ease: "expo.out",
+      scrollTrigger: {
+        trigger: headingRef.current,
+        start: "top 88%",
+      },
+    });
+
+    // Stagger reveal on cards
+    gsap.from(gridRef.current.children, {
+      opacity: 0,
+      y: 36,
+      duration: 0.6,
+      stagger: 0.09,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: gridRef.current,
+        start: "top 82%",
+      },
+    });
+
+    return () => split.revert();
+  }, { scope: sectionRef });
+
   return (
-    <section id="work" className="py-24 sm:py-36">
-      {/* Header row */}
+    <section id="work" ref={sectionRef} className="py-24 sm:py-36">
       <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-4 text-muted-foreground">Selected Work</p>
-            <h2 className="font-heading text-[clamp(2rem,4vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-foreground">
-              Work we're proud of.
+            <h2
+              ref={headingRef}
+              className="font-heading text-[clamp(2rem,4vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-foreground"
+            >
+              Work we&apos;re proud of.
             </h2>
           </div>
 
@@ -54,8 +100,7 @@ export function WorkGrid() {
           </div>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item, i) => (
             <WorkCard key={item.name} item={item} index={i} />
           ))}
@@ -85,7 +130,6 @@ function WorkCard({
   const isLive = item.external;
   const content = (
     <div className="group flex flex-col">
-      {/* Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-muted transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
         {item.image ? (
           <Image
@@ -101,7 +145,6 @@ function WorkCard({
             <ProjectVisual project={item.project} />
           </div>
         ) : null}
-        {/* Tag overlay */}
         <div className="absolute bottom-3 left-3">
           <span
             className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1"
@@ -116,7 +159,6 @@ function WorkCard({
         </div>
       </div>
 
-      {/* Meta */}
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-heading text-xl text-foreground">{item.name}</h3>
@@ -129,12 +171,6 @@ function WorkCard({
     </div>
   );
 
-  if (isLive) {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer">
-        {content}
-      </a>
-    );
-  }
+  if (isLive) return <a href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>;
   return <Link href={item.href}>{content}</Link>;
 }

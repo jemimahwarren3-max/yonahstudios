@@ -1,34 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "@/lib/data/services";
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
 const groups = [
-  {
-    label: "Brand",
-    slugs: ["branding"],
-  },
-  {
-    label: "Web & Product",
-    slugs: ["web", "uiux"],
-  },
-  {
-    label: "Growth & Motion",
-    slugs: ["seo", "ads", "social", "content"],
-  },
+  { label: "Brand", slugs: ["branding"] },
+  { label: "Web & Product", slugs: ["web", "uiux"] },
+  { label: "Growth & Motion", slugs: ["seo", "ads", "social", "content"] },
 ];
 
 export function DisciplinesAccordion() {
   const [open, setOpen] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!headingRef.current || !listRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // SplitText on heading
+    const split = new SplitText(headingRef.current, { type: "lines" });
+    gsap.from(split.lines, {
+      opacity: 0,
+      y: 28,
+      duration: 0.65,
+      stagger: 0.1,
+      ease: "expo.out",
+      scrollTrigger: {
+        trigger: headingRef.current,
+        start: "top 85%",
+      },
+    });
+
+    // Stagger reveal on each service row
+    const rows = listRef.current.querySelectorAll("[data-service-row]");
+    gsap.from(rows, {
+      opacity: 0,
+      x: -16,
+      duration: 0.5,
+      stagger: 0.055,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: listRef.current,
+        start: "top 80%",
+      },
+    });
+
+    return () => split.revert();
+  }, { scope: sectionRef });
 
   return (
-    <section className="py-24 sm:py-36">
+    <section ref={sectionRef} className="py-24 sm:py-36">
       <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
         <div className="mb-16 grid gap-6 sm:grid-cols-2 sm:items-end">
           <div>
             <p className="eyebrow mb-4 text-muted-foreground">What we do</p>
-            <h2 className="font-heading text-[clamp(2rem,4vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-foreground">
+            <h2
+              ref={headingRef}
+              className="font-heading text-[clamp(2rem,4vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-foreground"
+            >
               Three disciplines,
               <br />
               one creative partner.
@@ -39,25 +77,21 @@ export function DisciplinesAccordion() {
           </p>
         </div>
 
-        <div className="space-y-0 divide-y divide-border border-y border-border">
+        <div ref={listRef} className="space-y-0 divide-y divide-border border-y border-border">
           {groups.map((group) => {
-            const groupServices = services.filter((s) =>
-              group.slugs.includes(s.slug)
-            );
+            const groupServices = services.filter((s) => group.slugs.includes(s.slug));
             return (
               <div key={group.label}>
-                {/* Group label */}
-                <div className="py-3 px-1">
+                <div className="py-3 px-1" data-service-row>
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                     {group.label}
                   </span>
                 </div>
 
-                {/* Services in group */}
                 {groupServices.map((service) => {
                   const isOpen = open === service.slug;
                   return (
-                    <div key={service.slug} className="border-t border-border">
+                    <div key={service.slug} className="border-t border-border" data-service-row>
                       <button
                         type="button"
                         onClick={() => setOpen(isOpen ? null : service.slug)}

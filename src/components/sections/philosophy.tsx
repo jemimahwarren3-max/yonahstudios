@@ -1,3 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
 const principles = [
   {
     number: "01",
@@ -17,12 +27,50 @@ const principles = [
 ] as const;
 
 export function Philosophy() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!leftRef.current || !rightRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // SplitText on the manifesto headline
+    const heading = leftRef.current.querySelector("p");
+    if (heading) {
+      const split = new SplitText(heading, { type: "lines" });
+      gsap.from(split.lines, {
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "expo.out",
+        scrollTrigger: { trigger: leftRef.current, start: "top 82%" },
+      });
+      // cleanup handled by gsap.context revert
+    }
+
+    // Principle rows slide in from right
+    const rows = rightRef.current.querySelectorAll("[data-principle]");
+    gsap.from(rows, {
+      opacity: 0,
+      y: 20,
+      duration: 0.55,
+      stagger: 0.12,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: rightRef.current,
+        start: "top 80%",
+      },
+    });
+  }, { scope: sectionRef });
+
   return (
-    <section className="border-y border-border py-24 sm:py-36">
+    <section ref={sectionRef} className="border-y border-border py-24 sm:py-36">
       <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left — sticky manifesto */}
-          <div className="lg:sticky lg:top-32 lg:self-start">
+          <div ref={leftRef} className="lg:sticky lg:top-32 lg:self-start">
             <p className="eyebrow mb-6 text-muted-foreground">How we think</p>
             <p className="font-heading text-[clamp(1.75rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-tight text-foreground">
               We don&apos;t start with templates.
@@ -33,9 +81,9 @@ export function Philosophy() {
           </div>
 
           {/* Right — principles */}
-          <div className="space-y-0 divide-y divide-border border-y border-border">
+          <div ref={rightRef} className="space-y-0 divide-y divide-border border-y border-border">
             {principles.map((p) => (
-              <div key={p.label} className="py-8">
+              <div key={p.label} className="py-8" data-principle>
                 <span className="font-mono text-xs uppercase tracking-[0.08em] text-accent">
                   {p.number}
                 </span>
