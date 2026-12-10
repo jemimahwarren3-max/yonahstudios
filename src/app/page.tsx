@@ -1,4 +1,4 @@
-import { HomeHero } from "@/components/sections/home-hero";
+import { CinematicScroll } from "@/components/sections/cinematic-scroll";
 import { WorkGrid } from "@/components/sections/work-grid";
 import { DisciplinesAccordion } from "@/components/sections/disciplines-accordion";
 import { Philosophy } from "@/components/sections/philosophy";
@@ -7,7 +7,7 @@ import { FinalCTA } from "@/components/sections/final-cta";
 export default function Home() {
   return (
     <>
-      <HomeHero />
+      <CinematicScroll />
       <WorkGrid />
       <DisciplinesAccordion />
       <Philosophy />

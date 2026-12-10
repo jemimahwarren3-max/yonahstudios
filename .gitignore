@@ -1,5 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Raw video source files (heavy MP4s — frames are committed in public/frames instead)
+/raw_videos/
+
 # dependencies
 /node_modules
 /.pnp
