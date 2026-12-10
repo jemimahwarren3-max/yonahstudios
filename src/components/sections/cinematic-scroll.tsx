@@ -100,8 +100,6 @@ export function CinematicScroll() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       drawFrame(0);
-      const el = document.getElementById("act1-text");
-      if (el) el.style.opacity = "1";
       return;
     }
 
@@ -128,14 +126,11 @@ export function CinematicScroll() {
         },
       });
 
-      // Act 1 — the problem
-      gsap.fromTo("#act1-text", { opacity: 0, y: 20 }, {
-        opacity: 1, y: 0,
-        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "5% top", end: "14% top", scrub: true },
-      });
+      // Act 1 — visible immediately, fades out as video progresses
+      gsap.set("#act1-text", { opacity: 1 });
       gsap.to("#act1-text", {
-        opacity: 0, y: -20,
-        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "26% top", end: "32% top", scrub: true },
+        opacity: 0,
+        scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "22% top", end: "30% top", scrub: true },
       });
 
       // Act 2 — what Yonah does
@@ -149,8 +144,8 @@ export function CinematicScroll() {
       });
 
       // Act 3 — the reveal
-      gsap.fromTo("#act3-text", { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0,
+      gsap.fromTo("#act3-text", { opacity: 0 }, {
+        opacity: 1,
         scrollTrigger: { trigger: "#cinematic-scroll-wrapper", start: "74% top", end: "84% top", scrub: true },
       });
     });
@@ -182,8 +177,8 @@ export function CinematicScroll() {
           {/* Act 1 — left-anchored, responsive */}
           <div
             id="act1-text"
-            className="pointer-events-none absolute left-[6vw] top-1/2 -translate-y-1/2 max-w-[90vw] sm:max-w-[48vw] lg:max-w-[42vw]"
-            style={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-y-0 left-[6vw] flex flex-col justify-center max-w-[90vw] sm:max-w-[48vw] lg:max-w-[42vw]"
+            style={{ opacity: 1 }}
           >
             <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
               ZW · ZA · Remote
