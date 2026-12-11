@@ -71,12 +71,15 @@ export function Philosophy() {
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left — sticky manifesto */}
           <div ref={leftRef} className="lg:sticky lg:top-32 lg:self-start">
-            <p className="eyebrow mb-6 text-muted-foreground">How we think</p>
+            <p className="eyebrow mb-6 text-muted-foreground">Our philosophy</p>
             <p className="font-heading text-[clamp(1.75rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-tight text-foreground">
-              We don&apos;t start with templates.
+              Good design doesn&apos;t ask for attention.
+              <br />
+              It earns it.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               We start with what your business needs to say, and work backwards.
+              Every decision earns its place.
             </p>
           </div>
 

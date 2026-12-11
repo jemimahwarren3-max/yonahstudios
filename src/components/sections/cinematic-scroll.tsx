@@ -107,6 +107,18 @@ export function CinematicScroll() {
     const proxy = frameObjRef.current;
 
     const ctx = gsap.context(() => {
+      // Pin the canvas container via GSAP — CSS sticky breaks when Lenis sets
+      // overflow:hidden on html/body. pinSpacing:false lets the 500vh wrapper
+      // remain the scroll spacer, keeping all act animation percentages unchanged.
+      ScrollTrigger.create({
+        trigger: "#cinematic-scroll-wrapper",
+        start: "top top",
+        end: "bottom bottom",
+        pin: "#cinematic-scroll-inner",
+        pinSpacing: false,
+        invalidateOnRefresh: true,
+      });
+
       gsap.to(proxy, {
         frame: TOTAL_FRAMES - 1,
         ease: "none",
@@ -171,7 +183,7 @@ export function CinematicScroll() {
       )}
 
       <div id="cinematic-scroll-wrapper" style={{ height: "500vh" }} className="relative">
-        <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+        <div id="cinematic-scroll-inner" className="h-screen w-full overflow-hidden bg-black">
           <canvas ref={canvasRef} className="block" />
 
           {/* Act 1 — left-anchored, responsive */}
