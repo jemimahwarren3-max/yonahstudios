@@ -2,11 +2,9 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 
 const steps = [
   {
@@ -37,7 +35,7 @@ export function CreativeProcess() {
   const lineRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     if (headingRef.current) {
       const split = new SplitText(headingRef.current, { type: "lines" });
@@ -70,9 +68,9 @@ export function CreativeProcess() {
     }
 
     // Steps stagger in
-    const steps = sectionRef.current?.querySelectorAll("[data-step]");
-    if (steps) {
-      gsap.from(steps, {
+    const stepEls = sectionRef.current?.querySelectorAll("[data-step]");
+    if (stepEls) {
+      gsap.from(stepEls, {
         opacity: 0,
         y: 36,
         duration: 0.7,
@@ -89,7 +87,7 @@ export function CreativeProcess() {
 
   return (
     <section ref={sectionRef} className="py-24 sm:py-36">
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
+      <Container>
         <div className="mb-20">
           <p className="eyebrow mb-4 text-muted-foreground">The process</p>
           <h2
@@ -114,7 +112,7 @@ export function CreativeProcess() {
           data-steps-grid
           className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:border-t lg:border-border"
         >
-          {steps.map((step, i) => (
+          {steps.map((step) => (
             <div
               key={step.number}
               data-step
@@ -124,7 +122,7 @@ export function CreativeProcess() {
               <div className="mb-6 flex items-center gap-4 lg:block">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-background">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
+                    {step.number}
                   </span>
                 </div>
                 <h3 className="font-heading text-xl font-bold text-foreground lg:mt-6 lg:block">
@@ -141,7 +139,7 @@ export function CreativeProcess() {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -2,12 +2,11 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 import { whatsappLink } from "@/lib/site";
 import { StudioClock } from "@/components/site/studio-clock";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function FinalCTA({
   heading = "Your next chapter deserves a better digital presence.",
@@ -20,7 +19,7 @@ export function FinalCTA({
 
   useGSAP(() => {
     if (!blockRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     // The whole block lifts up and reveals — the closing punch
     gsap.from(blockRef.current, {
@@ -71,7 +70,7 @@ export function FinalCTA({
 
   return (
     <section className="pb-20 sm:pb-32">
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
+      <Container>
         <div ref={blockRef} className="border border-border bg-foreground px-8 py-20 sm:px-16 sm:py-28">
           <div className="mb-12 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-background/40">
@@ -104,7 +103,7 @@ export function FinalCTA({
             </a>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

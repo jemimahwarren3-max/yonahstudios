@@ -2,12 +2,10 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 import Link from "next/link";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const disciplines = [
   {
@@ -49,7 +47,7 @@ export function WhatWeCreate() {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     if (headingRef.current) {
       const split = new SplitText(headingRef.current, { type: "lines" });
@@ -83,7 +81,7 @@ export function WhatWeCreate() {
 
   return (
     <section ref={sectionRef} className="py-24 sm:py-36">
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
+      <Container>
         <div className="mb-20 grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
             <p className="eyebrow mb-4 text-muted-foreground">What we create</p>
@@ -152,7 +150,7 @@ export function WhatWeCreate() {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

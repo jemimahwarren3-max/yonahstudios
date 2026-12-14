@@ -2,11 +2,9 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 
 const principles = [
   {
@@ -33,7 +31,7 @@ export function Philosophy() {
 
   useGSAP(() => {
     if (!leftRef.current || !rightRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     // SplitText on the manifesto headline
     const heading = leftRef.current.querySelector("p");
@@ -67,7 +65,7 @@ export function Philosophy() {
 
   return (
     <section ref={sectionRef} className="border-y border-border py-24 sm:py-36">
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
+      <Container>
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left — sticky manifesto */}
           <div ref={leftRef} className="lg:sticky lg:top-32 lg:self-start">
@@ -100,7 +98,7 @@ export function Philosophy() {
             ))}
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

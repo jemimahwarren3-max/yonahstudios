@@ -2,11 +2,9 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 
 export function IntroStatement() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,7 +13,7 @@ export function IntroStatement() {
   const dividerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -67,7 +65,7 @@ export function IntroStatement() {
       ref={sectionRef}
       className="bg-foreground py-32 sm:py-48"
     >
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
+      <Container>
         <div
           ref={dividerRef}
           className="mb-14 h-px bg-background/15"
@@ -95,7 +93,7 @@ export function IntroStatement() {
             businesses and brands.
           </p>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
