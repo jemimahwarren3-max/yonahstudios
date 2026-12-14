@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { Container } from "@/components/ui/container";
 import { ProjectVisual } from "@/components/concept/project-visual";
-import { showcaseItems } from "@/lib/data/showcase";
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { showcaseItems, type ShowcaseItem } from "@/lib/data/showcase";
 
 type Filter = "all" | "live" | "concept";
 
@@ -22,9 +20,11 @@ const filters: { id: Filter; label: string; count: number }[] = [
 
 export function WorkGrid() {
   const [active, setActive] = useState<Filter>("all");
+  const [hovered, setHovered] = useState<ShowcaseItem | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   const visible = showcaseItems.filter((item) => {
     if (active === "live") return item.external;
@@ -32,11 +32,24 @@ export function WorkGrid() {
     return true;
   });
 
-  useGSAP(() => {
-    if (!headingRef.current || !gridRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Floating preview follows cursor
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!cursorRef.current) return;
+    const rect = sectionRef.current!.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    gsap.to(cursorRef.current, {
+      x: x + 24,
+      y: y - 80,
+      duration: 0.35,
+      ease: "power2.out",
+    });
+  }, []);
 
-    // SplitText on heading — chars stagger in
+  useGSAP(() => {
+    if (prefersReducedMotion()) return;
+    if (!headingRef.current) return;
+
     const split = new SplitText(headingRef.current, { type: "chars" });
     gsap.from(split.chars, {
       opacity: 0,
@@ -51,26 +64,57 @@ export function WorkGrid() {
       },
     });
 
-    // Stagger reveal on cards
-    gsap.from(gridRef.current.children, {
-      opacity: 0,
-      y: 36,
-      duration: 0.6,
-      stagger: 0.09,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: gridRef.current,
-        start: "top 82%",
-      },
-    });
+    if (listRef.current) {
+      gsap.from(listRef.current.children, {
+        opacity: 0,
+        y: 20,
+        duration: 0.5,
+        stagger: 0.07,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: listRef.current,
+          start: "top 82%",
+        },
+      });
+    }
 
     return () => split.revert();
   }, { scope: sectionRef });
 
   return (
-    <section id="work" ref={sectionRef} className="py-24 sm:py-36">
-      <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)]">
-        <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <section
+      id="work"
+      ref={sectionRef}
+      className="relative py-24 sm:py-36"
+      onMouseMove={onMouseMove}
+    >
+      {/* Floating image preview */}
+      <div
+        ref={cursorRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 z-50 h-[220px] w-[300px] overflow-hidden transition-opacity duration-200"
+        style={{ opacity: hovered ? 1 : 0 }}
+      >
+        {hovered && (
+          hovered.image ? (
+            <Image
+              src={hovered.image}
+              alt={hovered.name}
+              fill
+              sizes="300px"
+              className="object-cover object-top"
+            />
+          ) : hovered.project ? (
+            <div className="h-full w-full">
+              <ProjectVisual project={hovered.project} />
+            </div>
+          ) : null
+        )}
+      </div>
+
+      <Container>
+        {/* Header row */}
+        <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-4 text-muted-foreground">Selected Work</p>
             <h2
@@ -81,7 +125,6 @@ export function WorkGrid() {
             </h2>
           </div>
 
-          {/* Filter tabs */}
           <div className="flex items-center gap-1 rounded-full border border-border bg-muted p-1">
             {filters.map((f) => (
               <button
@@ -100,13 +143,19 @@ export function WorkGrid() {
           </div>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Project list */}
+        <ol ref={listRef} className="divide-y divide-border border-t border-border">
           {visible.map((item, i) => (
-            <WorkCard key={item.name} item={item} index={i} />
+            <ProjectRow
+              key={item.name}
+              item={item}
+              index={i}
+              onHover={setHovered}
+            />
           ))}
-        </div>
+        </ol>
 
-        <div className="mt-12 border-t border-border pt-8">
+        <div className="mt-10 flex justify-end">
           <Link
             href="/work"
             className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground"
@@ -115,62 +164,74 @@ export function WorkGrid() {
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
 
-function WorkCard({
+function ProjectRow({
   item,
   index,
+  onHover,
 }: {
-  item: (typeof showcaseItems)[number];
+  item: ShowcaseItem;
   index: number;
+  onHover: (item: ShowcaseItem | null) => void;
 }) {
   const isLive = item.external;
-  const content = (
-    <div className="group flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5">
+  const num = String(index + 1).padStart(2, "0");
+
+  const inner = (
+    <div
+      className="group flex items-center gap-6 py-6 sm:py-8"
+      onMouseEnter={() => onHover(item)}
+      onMouseLeave={() => onHover(null)}
+    >
+      {/* Number */}
+      <span className="w-8 shrink-0 font-mono text-[11px] tracking-[0.08em] text-muted-foreground/50">
+        {num}
+      </span>
+
+      {/* Thumbnail — visible on mobile only; desktop uses floating preview */}
+      <div className="relative h-14 w-20 shrink-0 overflow-hidden bg-muted sm:hidden">
         {item.image ? (
-          <Image
-            src={item.image}
-            alt={`${item.name} — ${item.sector}`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-            priority={index < 3}
-          />
+          <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover object-top" />
         ) : item.project ? (
           <div className="h-full w-full">
             <ProjectVisual project={item.project} />
           </div>
         ) : null}
-        <div className="absolute bottom-3 left-3">
-          <span
-            className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1"
-            style={
-              isLive
-                ? { background: "oklch(0.86 0.22 134 / 0.15)", color: "oklch(0.5 0.15 134)" }
-                : { background: "rgba(20,20,19,0.08)", color: "var(--muted-foreground)" }
-            }
-          >
-            {item.tag}
-          </span>
-        </div>
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-heading text-xl text-foreground">{item.name}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{item.sector}</p>
-        </div>
-        <span className="mt-1 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5">
+      {/* Title + sector */}
+      <div className="flex flex-1 items-baseline gap-4">
+        <h3 className="font-heading text-[clamp(1.25rem,2.5vw,2rem)] font-bold leading-tight text-foreground transition-colors duration-200 group-hover:text-accent">
+          {item.name}
+        </h3>
+        <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:block">
+          {item.sector}
+        </span>
+      </div>
+
+      {/* Tag + arrow */}
+      <div className="flex items-center gap-4">
+        <span
+          className="hidden font-mono text-[10px] uppercase tracking-[0.1em] sm:block"
+          style={
+            isLive
+              ? { color: "oklch(0.5 0.15 134)" }
+              : { color: "var(--muted-foreground)" }
+          }
+        >
+          {item.tag}
+        </span>
+        <span className="text-muted-foreground transition-transform duration-300 group-hover:translate-x-1">
           {isLive ? "↗" : "→"}
         </span>
       </div>
     </div>
   );
 
-  if (isLive) return <a href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>;
-  return <Link href={item.href}>{content}</Link>;
+  if (isLive) return <li><a href={item.href} target="_blank" rel="noopener noreferrer">{inner}</a></li>;
+  return <li><Link href={item.href}>{inner}</Link></li>;
 }
