@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Compass, Wrench, ShieldCheck, MessagesSquare } from "lucide-react";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -8,6 +7,10 @@ import { ButtonLink } from "@/components/site/cta";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { ParallaxBanner } from "@/components/sections/parallax-banner";
 import { site } from "@/lib/site";
+import { PieceImage } from "@/components/portfolio/piece-card";
+import { getPiece } from "@/lib/data/portfolio";
+
+const aboutPiece = getPiece("kopje-coffee");
 
 export const metadata: Metadata = {
   title: "About",
@@ -89,9 +92,9 @@ export default function AboutPage() {
                 Every piece designed to feel like one considered brand.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                This is one example from our social media work: a coordinated
-                grid built around a single brand's colours and voice, so every
-                post looks like it belongs together.
+                Kopje Coffee Roasters is one example: a single mark and a
+                burnt-clay palette carried across bags, cups, cards and a wax
+                stamp, so every touchpoint feels like the same brand.
               </p>
               <div className="mt-8">
                 <ButtonLink href="/work" variant="outline">
@@ -100,15 +103,11 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="overflow-hidden border border-border">
-                <Image
-                  src="/about/work-example.png"
-                  alt="A coordinated social media grid, one of our studio concepts"
-                  width={642}
-                  height={800}
-                  className="h-auto w-full"
-                />
-              </div>
+              {aboutPiece && (
+                <div className="mx-auto max-w-md overflow-hidden">
+                  <PieceImage piece={aboutPiece} sizes="(max-width: 1024px) 100vw, 40vw" />
+                </div>
+              )}
             </Reveal>
           </div>
         </Container>

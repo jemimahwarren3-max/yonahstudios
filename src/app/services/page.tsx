@@ -3,12 +3,11 @@ import Link from "next/link";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
-import { ProjectVisual, DeliverableGrid } from "@/components/concept/project-visual";
-import type { Project, Variant } from "@/lib/data/projects";
+import { PieceImage } from "@/components/portfolio/piece-card";
+import { getPiece, pick, type PortfolioPiece } from "@/lib/data/portfolio";
 import { ProcessSection } from "@/components/sections/process";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { services } from "@/lib/data/services";
-import { getProject } from "@/lib/data/projects";
 import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,21 +17,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
+/** Portfolio piece shown beside each service. Branding shows a set of four. */
 const serviceVisual: Record<string, string> = {
-  branding: "fiore",
-  web: "sable-and-stone",
-  seo: "lumen",
-  ads: "nova",
-  social: "marula-and-co",
-  content: "verve",
-  uiux: "atrium",
+  web: "stone-and-sky",
+  seo: "pick-your-mood",
+  ads: "fly-into-bloom",
+  social: "crumb-bakery",
+  content: "indigo",
+  uiux: "sprout-app",
 };
 
-const heroPieces: { project: Project; rotate: number; variant?: Variant }[] = [
-  { project: getProject("sable-and-stone")!, rotate: -4 },
-  { project: getProject("aurelle")!, rotate: 3 },
-  { project: getProject("tavola")!, rotate: -2, variant: "social" },
-];
+const brandingSet = pick("kopje-coffee", "sunbird-cacao", "marula-gold", "msasa-skincare");
+
+const heroPieces: { piece: PortfolioPiece; rotate: number }[] = pick(
+  "stone-and-sky",
+  "sunbird-cacao",
+  "fly-into-bloom",
+).map((piece, i) => ({ piece, rotate: [-4, 3, -2][i] }));
 
 export default function ServicesPage() {
   return (
@@ -59,13 +60,14 @@ export default function ServicesPage() {
 
           <div className="mt-10 grid grid-cols-3 gap-5 sm:mt-14 sm:gap-8">
             {heroPieces.map((h, i) => (
-              <Reveal key={h.project.slug} delay={i * 0.1}>
-                <div
-                  className="transition-transform duration-500 hover:scale-[1.03]"
+              <Reveal key={h.piece.slug} delay={i * 0.1}>
+                <Link
+                  href={`/work/${h.piece.slug}`}
+                  className="block shadow-[0_30px_60px_-30px_rgba(20,20,19,0.45)] transition-transform duration-500 hover:scale-[1.03]"
                   style={{ transform: `rotate(${h.rotate}deg)` }}
                 >
-                  <ProjectVisual project={h.project} variant={h.variant} />
-                </div>
+                  <PieceImage piece={h.piece} sizes="33vw" priority />
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -76,7 +78,7 @@ export default function ServicesPage() {
         <Container>
           <div className="space-y-14 sm:space-y-20">
             {services.map((service, i) => {
-              const project = getProject(serviceVisual[service.slug])!;
+              const piece = getPiece(serviceVisual[service.slug] ?? "");
               const reversed = i % 2 === 1;
               return (
                 <Reveal key={service.slug}>
@@ -118,13 +120,26 @@ export default function ServicesPage() {
                     </div>
                     <div>
                       {service.slug === "branding" ? (
-                        <DeliverableGrid project={project} />
-                      ) : (
-                        <ProjectVisual
-                          project={project}
-                          variant={service.slug === "social" ? "social" : undefined}
-                        />
-                      )}
+                        <div className="mx-auto grid max-w-lg grid-cols-2 gap-3">
+                          {brandingSet.map((p) => (
+                            <Link key={p.slug} href={`/work/${p.slug}`} className="block overflow-hidden">
+                              <PieceImage
+                                piece={p}
+                                sizes="(max-width: 1024px) 50vw, 25vw"
+                                className="transition-transform duration-700 hover:scale-[1.04]"
+                              />
+                            </Link>
+                          ))}
+                        </div>
+                      ) : piece ? (
+                        <Link href={`/work/${piece.slug}`} className="mx-auto block max-w-md overflow-hidden">
+                          <PieceImage
+                            piece={piece}
+                            sizes="(max-width: 1024px) 100vw, 40vw"
+                            className="transition-transform duration-700 hover:scale-[1.03]"
+                          />
+                        </Link>
+                      ) : null}
                     </div>
                   </div>
                 </Reveal>

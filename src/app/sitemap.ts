@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { projects } from "@/lib/data/projects";
+import { portfolio } from "@/lib/data/portfolio";
 import { services } from "@/lib/data/services";
 import { blogPosts } from "@/lib/data/blog";
 
@@ -24,9 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const workRoutes = projects.map((p) => ({
+  const workRoutes = portfolio.map((p) => ({
     url: `${base}/work/${p.slug}`,
-    lastModified: now,
+    lastModified: new Date(p.added),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

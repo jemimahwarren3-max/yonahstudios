@@ -1,4 +1,4 @@
-import { CinematicScroll } from "@/components/sections/cinematic-scroll";
+import { PortfolioHero } from "@/components/sections/portfolio-hero";
 import { IntroStatement } from "@/components/sections/intro-statement";
 import { WhatWeCreate } from "@/components/sections/what-we-create";
 import { WorkGrid } from "@/components/sections/work-grid";
@@ -9,8 +9,8 @@ import { FinalCTA } from "@/components/sections/final-cta";
 export default function Home() {
   return (
     <>
-      {/* Section 1: Cinematic opening — 301-frame scroll sequence */}
-      <CinematicScroll />
+      {/* Section 1: Opening, with a slow wall of portfolio work */}
+      <PortfolioHero />
 
       {/* Section 2: The introduction */}
       <IntroStatement />

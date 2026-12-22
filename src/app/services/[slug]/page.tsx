@@ -5,12 +5,12 @@ import { notFound } from "next/navigation";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
-import { BrowserFrame } from "@/components/concept/frame";
-import { ProjectVisual, DeliverableGrid } from "@/components/concept/project-visual";
+import { PieceCard, PieceImage } from "@/components/portfolio/piece-card";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { services } from "@/lib/data/services";
 import { pricingGroups, inclusions } from "@/lib/data/pricing";
-import { getProject, type Project } from "@/lib/data/projects";
+import { getPiece, pick, piecesIn, type PortfolioPiece } from "@/lib/data/portfolio";
+import { liveProjects } from "@/lib/data/work";
 import { whatsappLink } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -140,99 +140,52 @@ export default async function ServicePage({
 
 /* ---- Service-specific showcases ---- */
 
-const webConcepts: { project: Project; label: string; blurb: string }[] = [
-  {
-    project: getProject("sable-and-stone")!,
-    label: "Luxury hospitality",
-    blurb: "Rooms, activities, galleries and effortless booking enquiries.",
-  },
-  {
-    project: getProject("tavola")!,
-    label: "Restaurant",
-    blurb: "Appetising imagery, a digital menu and reservations.",
-  },
-  {
-    project: getProject("atrium")!,
-    label: "Real estate",
-    blurb: "Image-led listings and a calm, confident enquiry path.",
-  },
-  {
-    project: getProject("wellspring")!,
-    label: "Healthcare",
-    blurb: "A welcoming layout that makes booking care feel simple.",
-  },
-];
-
-function MiniSite({ project }: { project: Project }) {
-  const a = project.art;
-  if (project.image) {
-    // The reference photo already depicts its own device mockup, so it
-    // isn't wrapped in another browser frame on top.
-    return (
-      <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-        <Image
-          src={project.image}
-          alt={`${project.name} — ${project.sector}`}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
-        />
-      </div>
-    );
-  }
-  return (
-    <BrowserFrame url={`${project.slug}.com`}>
-      <div className="p-5" style={{ background: a.bg, color: a.ink }}>
-        <div className="flex justify-between text-[9px] uppercase tracking-[0.2em]">
-          <span>{project.name}</span>
-          <span style={{ opacity: 0.5 }}>Menu</span>
-        </div>
-        <p className="mt-8 font-heading text-xl leading-tight">
-          {project.tagline ?? "Beautifully made."}
-        </p>
-        <span
-          className="mt-3 inline-block rounded-full px-3 py-1 text-[10px] font-medium"
-          style={{ background: a.accent, color: a.bg }}
-        >
-          Enquire
-        </span>
-        <div className="mt-4 grid grid-cols-3 gap-1.5">
-          {[a.soft, a.panel, a.accent].map((c, i) => (
-            <div key={i} className="h-10 rounded" style={{ background: c }} />
-          ))}
-        </div>
-      </div>
-    </BrowserFrame>
-  );
-}
-
 function WebShowcase() {
+  const stone = getPiece("stone-and-sky");
   return (
     <section className="bg-sand/60 py-14 sm:py-20">
       <Container>
         <Reveal className="max-w-2xl">
-          <Eyebrow>Interactive concepts</Eyebrow>
+          <Eyebrow>Websites</Eyebrow>
           <h2 className="mt-6 text-4xl leading-[1.05] tracking-tight text-charcoal">
-            Four website concepts, four distinct worlds.
+            Sites that look as good as the business behind them.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            A glimpse of the range we design for, from boutique hospitality to
-            professional services. Open any concept in the portfolio to explore
-            it in full.
+            A lodge concept and three websites we have built and launched for
+            clients.
           </p>
         </Reveal>
-        <div className="mt-9 sm:mt-12 grid gap-8 sm:grid-cols-2">
-          {webConcepts.map((c, i) => (
-            <Reveal key={c.project.slug} delay={i * 0.05}>
-              <Link href={`/work/${c.project.slug}`} className="group block">
-                <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
-                  <MiniSite project={c.project} />
+        <div className="mt-9 grid gap-8 sm:mt-12 sm:grid-cols-2">
+          {stone && (
+            <Reveal className="sm:row-span-2">
+              <Link href={`/work/${stone.slug}`} className="group block">
+                <div className="overflow-hidden">
+                  <PieceImage
+                    piece={stone}
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
                 </div>
-                <h3 className="mt-5 font-heading text-xl text-charcoal">
-                  {c.label}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{c.blurb}</p>
+                <h3 className="mt-5 font-heading text-xl text-charcoal">{stone.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{stone.note}</p>
               </Link>
+            </Reveal>
+          )}
+          {liveProjects.map((site, i) => (
+            <Reveal key={site.slug} delay={(i + 1) * 0.05}>
+              <a href={site.url} target="_blank" rel="noopener noreferrer" className="group block">
+                <div className="relative aspect-[16/10] overflow-hidden border border-border bg-background">
+                  <Image
+                    src={site.image}
+                    alt={`${site.name} website`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="mt-5 font-heading text-xl text-charcoal">{site.name} ↗</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{site.sector}</p>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -247,50 +200,47 @@ function WebShowcase() {
   );
 }
 
+function ShowcaseGrid({ pieces }: { pieces: PortfolioPiece[] }) {
+  return (
+    <div className="mt-9 grid grid-cols-2 gap-5 sm:mt-12 lg:grid-cols-3 lg:gap-8">
+      {pieces.map((p, i) => (
+        <Reveal key={p.slug} delay={i * 0.05}>
+          <PieceCard piece={p} sizes="(max-width: 1024px) 50vw, 33vw" />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
 function BrandingShowcase() {
-  const aurelle = getProject("aurelle")!;
-  const marula = getProject("marula-and-co")!;
   return (
     <section className="bg-sand/60 py-14 sm:py-20">
       <Container>
         <Reveal className="max-w-2xl">
-          <Eyebrow>A brand, transformed</Eyebrow>
+          <Eyebrow>Identity &amp; packaging</Eyebrow>
           <h2 className="mt-6 text-4xl leading-[1.05] tracking-tight text-charcoal">
             From a name to a complete identity.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             A logo is just the start. We build the full world around it: colour,
-            type, cards, flyers and social templates, so everything feels like
-            one considered brand.
+            type, packaging, print and social, so everything feels like one
+            considered brand.
           </p>
         </Reveal>
-        <div className="mt-9 sm:mt-12 grid gap-10 lg:grid-cols-2">
-          {[marula, aurelle].map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.05}>
-              <Link href={`/work/${p.slug}`} className="group block">
-                <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
-                  <DeliverableGrid project={p} />
-                </div>
-                <h3 className="mt-5 font-heading text-xl text-charcoal">
-                  {p.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {p.sector} · {[p.variant, ...(p.extraVariants ?? [])].length} coordinated pieces
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <ShowcaseGrid pieces={piecesIn("Identity & Packaging").slice(0, 6)} />
       </Container>
     </section>
   );
 }
 
-const socialCampaigns: { project: Project; variant: "social" }[] = [
-  { project: getProject("bloom")!, variant: "social" },
-  { project: getProject("marula-and-co")!, variant: "social" },
-  { project: getProject("tavola")!, variant: "social" },
-];
+const socialPieces = pick(
+  "crumb-bakery",
+  "melt-season",
+  "pick-your-mood",
+  "sweet-escape",
+  "pop-the-next-chapter",
+  "burger-vs-pizza",
+);
 
 function SocialShowcase() {
   return (
@@ -308,23 +258,7 @@ function SocialShowcase() {
           </p>
         </Reveal>
 
-        <div className="mt-9 sm:mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {socialCampaigns.map((c, i) => (
-            <Reveal key={c.project.slug} delay={i * 0.05}>
-              <Link href={`/work/${c.project.slug}`} className="group block">
-                <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
-                  <ProjectVisual project={c.project} variant={c.variant} />
-                </div>
-                <h3 className="mt-5 font-heading text-lg text-charcoal">
-                  {c.project.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {c.project.sector}
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <ShowcaseGrid pieces={socialPieces} />
 
         <Reveal delay={0.2}>
           <div className="mt-9 sm:mt-12 grid gap-6 sm:grid-cols-2">

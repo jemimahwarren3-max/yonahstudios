@@ -291,3 +291,21 @@
   border: none;
   overflow: visible;
 }
+
+/* ── Portfolio wall: slow vertical / horizontal drift of portfolio pieces ── */
+@keyframes drift-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes drift-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-drift-up { animation: drift-up var(--drift-duration, 60s) linear infinite; }
+.animate-drift-left { animation: drift-left var(--drift-duration, 60s) linear infinite; }
+.drift-paused:hover .animate-drift-up,
+.drift-paused:hover .animate-drift-left { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift-up,
+  .animate-drift-left { animation: none; }
+}

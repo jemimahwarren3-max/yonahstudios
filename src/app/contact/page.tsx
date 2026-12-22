@@ -4,11 +4,11 @@ import { MessageCircle, Mail, MapPin } from "lucide-react";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/site/contact-form";
-import { DeliverableGrid } from "@/components/concept/project-visual";
+import { PieceImage } from "@/components/portfolio/piece-card";
 import { site, whatsappLink, mailtoLink } from "@/lib/site";
-import { getProject } from "@/lib/data/projects";
+import { pick } from "@/lib/data/portfolio";
 
-const contactPiece = getProject("fiore")!;
+const contactPieces = pick("kopje-coffee", "indigo", "sunbird-cacao", "stone-and-sky");
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -58,8 +58,16 @@ export default function ContactPage() {
                   <p className="eyebrow text-muted-foreground">
                     A taste of what you could receive
                   </p>
-                  <div className="mt-4">
-                    <DeliverableGrid project={contactPiece} />
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    {contactPieces.map((p) => (
+                      <Link key={p.slug} href={`/work/${p.slug}`} className="block overflow-hidden">
+                        <PieceImage
+                          piece={p}
+                          sizes="(max-width: 1024px) 50vw, 15vw"
+                          className="transition-transform duration-700 hover:scale-[1.04]"
+                        />
+                      </Link>
+                    ))}
                   </div>
                   <Link
                     href="/work"
