@@ -25,13 +25,13 @@ export default function WorkPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <Container size="wide">
+        <Container>
           <PortfolioGallery />
         </Container>
       </section>
 
       <section className="border-t border-border py-16 sm:py-24">
-        <Container size="wide">
+        <Container>
           <Reveal className="max-w-2xl">
             <p className="eyebrow text-muted-foreground">Live websites</p>
             <h2 className="mt-5 font-heading text-[clamp(2rem,4vw,3.25rem)] leading-[1] tracking-tight text-foreground">

@@ -48,12 +48,12 @@ export function PortfolioHero() {
         {/* Desktop: three columns drifting upward at different speeds */}
         <div
           aria-hidden
-          className="drift-paused relative hidden h-[100svh] grid-cols-3 gap-4 lg:grid"
+          className="drift-paused relative hidden h-[calc(100svh-5rem)] grid-cols-3 gap-4 self-end overflow-hidden lg:mt-20 lg:grid"
           style={{
             maskImage:
-              "linear-gradient(to bottom, transparent, black 14%, black 86%, transparent)",
+              "linear-gradient(to bottom, transparent, black 10%, black 88%, transparent)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent, black 14%, black 86%, transparent)",
+              "linear-gradient(to bottom, transparent, black 10%, black 88%, transparent)",
           }}
         >
           {columns.map((col, c) => (
