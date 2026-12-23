@@ -202,7 +202,7 @@ export function HomeHero() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors duration-300 hover:border-foreground hover:text-foreground"
             >
-              Start a project →
+              Request a consultation →
             </Link>
           </div>
         </div>

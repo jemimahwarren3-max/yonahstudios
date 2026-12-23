@@ -37,11 +37,11 @@ const siteUrl = "https://www.yonahstudios.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Yonah Studios | Brand, Web & Social Media in Zimbabwe",
+    default: "Yonah Studios | Social Media Direction and Brand Design for Premium Brands",
     template: "%s · Yonah Studios",
   },
   description:
-    "Yonah Studios designs your brand and makes sure people see it — print, social, WhatsApp, Google and the web. Zimbabwe-based, working remotely across Zimbabwe and beyond. Book a free consultation today.",
+    "Yonah Studios is an independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with brand identity and websites to match. Zimbabwe, South Africa and remote.",
   keywords: [
     "web design Zimbabwe",
     "website design Zimbabwe",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "branding Zimbabwe",
     "logo design Zimbabwe",
     "social media management Zimbabwe",
-    "WhatsApp Business setup Zimbabwe",
+    "luxury social media management",
     "Google Business Profile Zimbabwe",
     "content creation Zimbabwe",
     "creative agency Zimbabwe",

@@ -17,7 +17,6 @@ export function JsonLd() {
         description: site.description,
         email: site.email,
         telephone: `+${site.phoneRaw}`,
-        priceRange: "$5-$500",
         foundingDate: "2024",
         address: {
           "@type": "PostalAddress",

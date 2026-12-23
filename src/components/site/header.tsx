@@ -72,7 +72,7 @@ export function SiteHeader() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-background transition-opacity duration-200 hover:opacity-80"
           >
-            Start a Project
+            Request a consultation
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </Link>
         </div>
@@ -135,7 +135,7 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center gap-2 bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-[0.06em] text-accent-foreground clip-b"
               >
-                Start a Project →
+                Request a consultation →
               </Link>
             </div>
           </motion.div>

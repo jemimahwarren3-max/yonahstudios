@@ -8,7 +8,6 @@ import { ButtonLink } from "@/components/site/cta";
 import { PieceCard, PieceImage } from "@/components/portfolio/piece-card";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { services } from "@/lib/data/services";
-import { pricingGroups, inclusions } from "@/lib/data/pricing";
 import { getPiece, pick, piecesIn, type PortfolioPiece } from "@/lib/data/portfolio";
 import { liveProjects } from "@/lib/data/work";
 import { whatsappLink } from "@/lib/site";
@@ -37,8 +36,6 @@ export default async function ServicePage({
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
 
-  const pricing = pricingGroups.find((g) => g.slug === slug);
-
   return (
     <>
       <section className="pt-36 pb-10 sm:pt-44">
@@ -62,10 +59,7 @@ export default async function ServicePage({
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <ButtonLink href={whatsappLink()} external>
-                Start a project
-              </ButtonLink>
-              <ButtonLink href="/pricing" variant="outline">
-                See pricing
+                Request a consultation
               </ButtonLink>
             </div>
           </Reveal>
@@ -96,42 +90,6 @@ export default async function ServicePage({
       {slug === "web" && <WebShowcase />}
       {slug === "branding" && <BrandingShowcase />}
       {slug === "social" && <SocialShowcase />}
-
-      {/* Pricing teaser */}
-      {pricing && (
-        <section className="py-12 sm:py-16">
-          <Container>
-            <Reveal>
-              <div className="border border-border bg-sand/50 p-8 sm:p-12">
-                <div className="flex flex-wrap items-end justify-between gap-6">
-                  <div>
-                    <Eyebrow>Pricing</Eyebrow>
-                    <h2 className="mt-4 text-3xl tracking-tight text-charcoal">
-                      {pricing.title}
-                    </h2>
-                  </div>
-                  <ButtonLink href="/pricing" variant="outline">
-                    Full pricing
-                  </ButtonLink>
-                </div>
-                <dl className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-                  {pricing.items.map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-3"
-                    >
-                      <dt className="text-charcoal">{item.name}</dt>
-                      <dd className="font-heading text-lg text-charcoal">
-                        {item.price}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </Reveal>
-          </Container>
-        </section>
-      )}
 
       <FinalCTA />
     </>
@@ -241,6 +199,24 @@ const socialPieces = pick(
   "go-with-the-flow",
 );
 
+const socialLevels = [
+  {
+    name: "Signature",
+    forWho: "One venue or product brand",
+    items: ["Instagram", "12 art-directed posts and 12 stories a month", "2 Reels from your footage", "A content day each quarter", "Monthly report"],
+  },
+  {
+    name: "Atelier",
+    forWho: "Lodges, clinics and restaurants with steady trade",
+    items: ["Instagram plus one more platform", "16 posts and 20 stories a month", "4 Reels and a monthly content day", "Paid social management", "Monthly report and call"],
+  },
+  {
+    name: "Flagship",
+    forWho: "Brands launching, expanding or with several sites",
+    items: ["Up to four platforms", "20 posts and daily weekday stories", "6 Reels, campaign shoots and launches", "Daily community care", "Quarterly strategy session"],
+  },
+] as const;
+
 function SocialShowcase() {
   return (
     <section className="bg-sand/60 py-14 sm:py-20">
@@ -251,40 +227,35 @@ function SocialShowcase() {
             A feed that looks like a brand.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            We design coordinated monthly content: grids, stories and reel
-            covers, so your social presence looks consistent and intentional,
-            whatever the business.
+            Every post is art-directed inside your own visual system and
+            approved by you before it goes out. We take a small number of
+            monthly clients, so each brand gets the founder's attention.
           </p>
         </Reveal>
 
         <ShowcaseGrid pieces={socialPieces} />
 
         <Reveal delay={0.2}>
-          <div className="mt-9 sm:mt-12 grid gap-6 sm:grid-cols-2">
-            <div className="border border-border bg-background p-5">
-              <h3 className="font-heading text-lg font-bold text-charcoal">
-                {inclusions.contentCreation.title}
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {inclusions.contentCreation.items.map((x) => (
-                  <li key={x}>&bull; {x}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="border border-border bg-background p-5">
-              <h3 className="font-heading text-lg font-bold text-charcoal">
-                {inclusions.fullManagement.title}
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {inclusions.fullManagement.items.map((x) => (
-                  <li key={x}>&bull; {x}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-9 sm:mt-12 grid gap-6 sm:grid-cols-3">
+            {socialLevels.map((level) => (
+              <div key={level.name} className="border border-border bg-background p-5">
+                <h3 className="font-heading text-lg font-bold text-charcoal">
+                  {level.name}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">{level.forWho}</p>
+                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                  {level.items.map((x) => (
+                    <li key={x}>&bull; {x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            You supply photos and raw footage digitally. We don't include
-            physical filming or photography sessions.
+            Every engagement starts with a Brand Foundation for Social: an audit,
+            a visual system, a tone of voice and a 90-day plan. Content days are
+            directed by Yonah with a named photographer, quoted separately.
+            Proposals are written after a consultation.
           </p>
         </Reveal>
       </Container>

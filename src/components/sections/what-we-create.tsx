@@ -10,23 +10,23 @@ import Link from "next/link";
 const disciplines = [
   {
     number: "01",
-    title: "Digital Experiences",
-    items: ["Website design and development", "Business websites", "Landing pages", "E-commerce experiences"],
-    href: "/services/web",
+    title: "Social Media Direction",
+    items: ["Social strategy and art direction", "Monthly brand editorial and campaigns", "Content days and Reels", "Community care and monthly reporting"],
+    href: "/services/social",
     accentColor: "var(--accent)",
   },
   {
     number: "02",
-    title: "Visual Identity",
-    items: ["Logo design", "Brand identity systems", "Creative direction", "Brand collateral"],
+    title: "Brand Identity",
+    items: ["Brand strategy", "Identity systems and guidelines", "Creative direction", "Packaging and collateral"],
     href: "/services/branding",
     accentColor: "var(--foreground)",
   },
   {
     number: "03",
-    title: "Creative Content",
-    items: ["Promotional graphics", "Digital campaigns and visual assets", "Social media content creation"],
-    href: "/services/content",
+    title: "Digital Experiences",
+    items: ["Website design and development", "Booking and enquiry journeys", "Landing pages for launches", "E-commerce experiences"],
+    href: "/services/web",
     accentColor: "var(--muted-foreground)",
   },
 ] as const;
@@ -67,8 +67,9 @@ export function WhatWeCreate() {
             </h2>
           </div>
           <p className="max-w-sm text-base leading-relaxed text-muted-foreground lg:text-right">
-            We are not a full-service marketing agency. We focus on building
-            websites, developing visual identities and creating compelling content.
+            One studio takes care of how your brand looks and speaks, on your
+            feed, in your identity and on your website. We work with a small
+            number of clients at a time.
           </p>
         </div>
 

@@ -18,67 +18,6 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "how-much-does-a-website-cost-in-zimbabwe",
-    title: "How Much Does a Website Cost in Zimbabwe?",
-    description:
-      "A clear pricing breakdown for websites in Zimbabwe in 2026 — from a one-page landing page to a full business site. No jargon, no surprises.",
-    publishedAt: "2026-12-07",
-    category: "Web Presence",
-    readingTime: "5 min read",
-    intro:
-      "A website in Zimbabwe costs between $80 and $500+ depending on what you need. A landing page starts at $80. A full business website starts at $250. Here is exactly what determines the price — and what you actually need.",
-    sections: [
-      {
-        heading: "The three website types and what they cost",
-        body: "Most Zimbabwe businesses need one of three things. Here is what each one costs and what it includes.",
-        list: [
-          "Landing page (1 page): from $80 — your business name, what you do, your contact details, and a call to action. Good for trades, freelancers, and businesses that just need to be findable.",
-          "Brochure website (3–4 pages): from $150 — a Home, About, Services, and Contact page. The right choice for most small businesses.",
-          "Full website (7–10 pages): from $250 — everything above plus a blog, individual service pages, a gallery, and more. Best for businesses that want to rank on Google for multiple search terms.",
-        ],
-      },
-      {
-        heading: "What is NOT included in those prices",
-        body: "These are always charged separately, by any honest designer:",
-        list: [
-          "Domain name — the .com or .co.zw address (usually $10–$20/year)",
-          "Web hosting — where the site lives online ($5–$30/month depending on the provider)",
-          "Photography — if you need professional photos of your business or products",
-          "Stock images — if you need licensed photos beyond free options",
-        ],
-      },
-      {
-        heading: "What makes a website cost more?",
-        body: "Four things push the price up:",
-        list: [
-          "An online shop (e-commerce) — taking payments online adds complexity and cost",
-          "Custom design from scratch — a one-of-a-kind design takes more time than working from a template",
-          "Many pages — a 20-page site takes more work than a 5-page site",
-          "Special features — booking systems, member logins, calculators, and similar tools",
-        ],
-      },
-      {
-        heading: "What about free website builders like Wix or Squarespace?",
-        body: [
-          "You can build a basic site yourself using Wix, Squarespace, or WordPress.com for free or close to it. If you are on a very tight budget, that is a reasonable starting point.",
-          "The tradeoff: free and low-cost builders are slower to load, harder to rank on Google, and look similar to thousands of other sites. A professionally built site is faster, more memorable, and built to rank — which matters once you want customers to find you.",
-        ],
-      },
-      {
-        heading: "Is a website worth the money for a Zimbabwe business?",
-        body: [
-          "Yes — if people are searching for what you sell. A plumber in Harare, a caterer in Bulawayo, a printing company in Gweru: all of these have people searching for them on Google right now. A website means you show up. No website means you do not.",
-          "The return on investment is straightforward: one new client from an online enquiry usually covers the cost of the site.",
-        ],
-      },
-      {
-        heading: "How to get a quote",
-        body: "The fastest way is to message us on WhatsApp with a brief description of your business and what you want. We respond the same day and give you a clear price before any work begins.",
-      },
-    ],
-    cta: "Get a website quote on WhatsApp",
-  },
-  {
     slug: "how-to-set-up-whatsapp-business-in-zimbabwe",
     title: "How to Set Up WhatsApp Business in Zimbabwe",
     description:
@@ -138,7 +77,7 @@ export const blogPosts: BlogPost[] = [
         body: "The setup takes under an hour. After that, the most important habit is responding quickly. Customers in Zimbabwe often message multiple businesses at once — the first to reply usually gets the job.",
       },
     ],
-    cta: "Need help setting up WhatsApp Business? We set it up for you from $15.",
+    cta: "Request a consultation about how your brand shows up on WhatsApp and social.",
   },
   {
     slug: "why-your-zimbabwe-business-needs-google-business-profile",
@@ -208,7 +147,7 @@ export const blogPosts: BlogPost[] = [
         body: "Check your profile once a week. Reply to any new reviews (positive or negative), post a photo of recent work, and update your hours if anything changes. It takes 10 minutes a week and compounds into real visibility over time.",
       },
     ],
-    cta: "We set up and optimise Google Business Profiles for Zimbabwe businesses from $20.",
+    cta: "Request a consultation about how your brand shows up on Google.",
   },
 ];
 

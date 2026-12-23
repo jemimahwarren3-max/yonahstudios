@@ -29,8 +29,8 @@ export default function Home() {
 
       {/* Section 7: Final invitation */}
       <FinalCTA
-        heading="Let's make something remarkable."
-        text="Have an idea, a business or a brand that deserves a better digital presence? Let's bring it to life."
+        heading="Accepting a limited number of clients for 2027."
+        text="Tell us about your brand and where it is going. Every engagement starts with a consultation and a written proposal."
       />
     </>
   );

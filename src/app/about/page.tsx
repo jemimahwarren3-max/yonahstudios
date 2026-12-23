@@ -15,7 +15,7 @@ const aboutPiece = getPiece("sunbird-cacao");
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Yonah Studios is a remote creative studio working with businesses across Zimbabwe, South Africa and beyond. Here's who we are and how we work.",
+    "Yonah Studios is an independent, founder-led studio in Gweru, Zimbabwe, led by Jemimah Warren. It art-directs and runs social media for a small number of premium brands.",
   alternates: { canonical: "/about" },
 };
 
@@ -33,7 +33,7 @@ const principles = [
   {
     icon: ShieldCheck,
     title: "Keep it honest",
-    text: "We're a new studio, so we show concept work rather than pretend. What you see is genuinely what you can get.",
+    text: "Concept work is labelled as concept work, results are reported as they are, and we promise only what we can control.",
   },
   {
     icon: MessagesSquare,
@@ -50,7 +50,7 @@ export default function AboutPage() {
           <Reveal>
             <Eyebrow>About</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              A creative studio for businesses that care how they show up.
+              A founder-led studio for brands that care how they are seen.
             </h1>
           </Reveal>
         </Container>
@@ -61,17 +61,17 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
             <Reveal>
               <p className="font-heading text-2xl font-bold leading-relaxed text-charcoal sm:text-[1.75rem]">
-                &ldquo;We believe every business deserves to look as good online
-                as the work it does offline. Our job is to bring that vision to
-                life through thoughtful design, useful technology and creative
-                digital marketing.&rdquo;
+                &ldquo;The best brands are chosen before they are visited. My
+                job is to make sure what people see online is as considered as
+                what they find when they arrive.&rdquo;
               </p>
               <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
-                Yonah Studios is a remote creative studio working with startups,
-                entrepreneurs, SMEs and established businesses across Zimbabwe,
-                South Africa and beyond. We help brands look considered and
-                professional, from a first logo to a full website and an
-                ongoing social presence.
+                Yonah Studios is led by its founder, Jemimah Warren, who leads
+                every engagement personally, from strategy and art direction to
+                the final post. Where a project needs photography or film, she
+                brings in named partners and says so in the proposal. The studio
+                is based in Gweru, Zimbabwe, and works with a small number of
+                premium brands across Southern Africa and remotely.
               </p>
             </Reveal>
             <Reveal delay={0.1} className="self-center">
@@ -124,15 +124,14 @@ export default function AboutPage() {
             <div className="bg-charcoal p-8 text-ivory sm:p-14">
               <Eyebrow className="text-ivory/50">How we work</Eyebrow>
               <h2 className="mt-6 max-w-2xl text-3xl leading-[1.05] tracking-tight sm:text-4xl">
-                Fully remote, fully focused on you.
+                A small client list, by design.
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/65">
-                Everything we do is delivered online, from the first
-                conversation to final files. That keeps us flexible, keeps your
-                costs down, and means we can work with you wherever your business
-                is based. You share the details and any photos or footage; we
-                handle the design and development and send everything back ready
-                to use.
+                Every engagement starts with a consultation and a written
+                proposal. We take on a limited number of monthly clients, so
+                each brand has one accountable person, a plan for the quarter
+                and a direct line to the founder. Most of the work is done
+                remotely, with content days on location where they matter.
               </p>
               <p className="mt-6 text-sm text-ivory/45">{site.locations}</p>
             </div>

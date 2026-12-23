@@ -13,7 +13,7 @@ import { whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Brand, Web, Ads & Social Media Services",
   description:
-    "Brand strategy, website design, SEO, paid advertising, social media management and content creation for growing businesses in Zimbabwe, South Africa and worldwide.",
+    "Social media direction, brand identity, websites, search and paid social for premium brands in Zimbabwe, South Africa and remotely.",
   alternates: { canonical: "/services" },
 };
 
@@ -43,7 +43,7 @@ export default function ServicesPage() {
           <Reveal className="max-w-4xl">
             <Eyebrow>Services</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              Brand, web, ads and social media for growing businesses.
+              Brand, social and web for premium hospitality, wellness and design brands.
             </h1>
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
               We start by studying your business, your customers and your
@@ -53,7 +53,7 @@ export default function ServicesPage() {
             </p>
             <div className="mt-9">
               <ButtonLink href={whatsappLink()} external>
-                Start a project
+                Request a consultation
               </ButtonLink>
             </div>
           </Reveal>
@@ -151,8 +151,8 @@ export default function ServicesPage() {
 
       <ProcessSection />
       <FinalCTA
-        heading="Your business deserves to be seen differently."
-        text="Tell us about your business and what you want to achieve. We'll put together a clear, honest quote."
+        heading="Accepting a limited number of clients for 2027."
+        text="Tell us about your brand and where it is going. We'll arrange a consultation, then send a written proposal."
       />
     </>
   );

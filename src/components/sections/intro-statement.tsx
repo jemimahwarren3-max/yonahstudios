@@ -61,7 +61,7 @@ export function IntroStatement() {
           {/* Vertical discipline strip — desktop only */}
           <div className="hidden flex-col items-end gap-3 pb-1 lg:flex">
             <p className="mb-2 font-mono text-[8px] uppercase tracking-[0.25em] text-background/20">What we do</p>
-            {["Digital Experiences", "Visual Identity", "Creative Content"].map((s) => (
+            {["Social Media Direction", "Brand Identity", "Digital Experiences"].map((s) => (
               <span key={s} className="text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-background/35">{s}</span>
             ))}
           </div>
@@ -69,9 +69,9 @@ export function IntroStatement() {
 
         <div className="mt-16">
           <p ref={bodyRef} className="max-w-lg text-lg leading-relaxed text-background/55">
-            Yonah Studios is an independent creative studio building distinctive
-            digital experiences, identities and visual content for ambitious
-            businesses and brands.
+            Yonah Studios is an independent, founder-led studio that art-directs
+            and runs social media for a small number of premium brands, from
+            the identity behind the feed to every post in it.
           </p>
         </div>
       </Container>

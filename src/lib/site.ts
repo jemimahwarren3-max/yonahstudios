@@ -2,9 +2,9 @@ export const site = {
   name: "Yonah Studios",
   domain: "www.yonahstudios.com",
   url: "https://www.yonahstudios.com",
-  tagline: "Design that gets noticed. Content that gets results.",
+  tagline: "Design and social media for brands people choose on sight.",
   description:
-    "Yonah Studios designs your brand and makes sure people see it — across print, social, WhatsApp, Google and the web. Zimbabwe-based, working remotely across Zimbabwe and beyond.",
+    "Social media direction, brand identity and digital experiences for premium brands. Zimbabwe, South Africa and remote.",
   email: "contact@yonahstudios.com",
   // Display + raw (digits only) for wa.me / tel: links
   phoneDisplay: "+263 77 672 7967",
@@ -17,7 +17,6 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Blog", href: "/blog" },
@@ -28,7 +27,7 @@ export function whatsappLink(message?: string) {
   const base = `https://wa.me/${site.phoneRaw}`;
   const text =
     message ??
-    "Hi Yonah Studios, I'd like to start a project. Here's what I have in mind:";
+    "Hi Yonah Studios, I'd like to request a consultation about my brand.";
   return `${base}?text=${encodeURIComponent(text)}`;
 }
 

@@ -23,11 +23,11 @@ export function PortfolioHero() {
             Yonah Studios · Zimbabwe &amp; South Africa
           </p>
           <h1 className="mt-6 font-heading text-[clamp(2.75rem,6.5vw,6rem)] leading-[1.02] tracking-[-0.03em] text-foreground">
-            A studio for businesses that mean business.
+            Design and social media for brands people choose on sight.
           </h1>
           <p className="mt-6 max-w-md text-[clamp(1.05rem,1.4vw,1.3rem)] leading-relaxed text-muted-foreground">
-            Identity, packaging, campaigns and websites, designed to make people
-            stop, look and remember you.
+            We art-direct and run social media for a small number of premium
+            brands, with identities and websites to match.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -40,7 +40,7 @@ export function PortfolioHero() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground"
             >
-              Start a project
+              Request a consultation
             </Link>
           </div>
         </div>

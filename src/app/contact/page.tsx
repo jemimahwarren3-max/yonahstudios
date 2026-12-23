@@ -13,7 +13,7 @@ const contactPieces = pick("sunbird-cacao", "last-lantern", "medusa-fragrance", 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with Yonah Studios. Tell us about your business and we'll help bring your brand, website or social media to life.",
+    "Request a consultation with Yonah Studios. Tell us about your brand and we'll follow up with a written proposal.",
   alternates: { canonical: "/contact" },
 };
 

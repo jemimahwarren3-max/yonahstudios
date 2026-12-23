@@ -9,8 +9,8 @@ import { whatsappLink } from "@/lib/site";
 import { StudioClock } from "@/components/site/studio-clock";
 
 export function FinalCTA({
-  heading = "Your next chapter deserves a better digital presence.",
-  text = "Tell us about your business and what you want to achieve. We'll help you bring it to life, thoughtfully and beautifully.",
+  heading = "Accepting a limited number of clients for 2027.",
+  text = "Tell us about your brand and where it is going. Every engagement starts with a consultation and a written proposal.",
 }: {
   heading?: string;
   text?: string;
@@ -99,7 +99,7 @@ export function FinalCTA({
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-background/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-colors hover:border-background"
             >
-              Start a project →
+              Request a consultation →
             </a>
           </div>
         </div>

@@ -4,17 +4,17 @@ import { useState } from "react";
 import { site, whatsappLink, mailtoLink } from "@/lib/site";
 
 const serviceOptions = [
-  "Graphic Design & Branding",
-  "Website Design & Development",
-  "Social Media & Digital Marketing",
+  "Social media direction",
+  "Brand identity",
+  "Website or booking journey",
   "A combination / not sure yet",
 ];
 
 const budgetOptions = [
-  "Under $50",
-  "$50 – $150",
-  "$150 – $300",
-  "$300+",
+  "Under US$1,000 a month",
+  "US$1,000 to 2,000 a month",
+  "US$2,000 to 3,500 a month",
+  "Over US$3,500 a month",
   "Not sure yet",
 ];
 

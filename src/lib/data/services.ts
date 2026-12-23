@@ -10,8 +10,28 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "branding",
+    slug: "social",
     number: "01",
+    title: "Social Media Direction",
+    short: "Art-directed social media for premium brands in Zimbabwe, South Africa and remotely: strategy, monthly brand editorial, content days, community care and reporting.",
+    description:
+      "We set the visual system and voice for your channels, then art-direct and run them every month: posts, stories, Reels, seasonal campaigns and replies, each approved by you before it goes out.",
+    deliverables: [
+      "Social strategy and channel plan",
+      "Visual system and post templates",
+      "Monthly brand editorial and stories",
+      "Reels edited from your footage",
+      "Content days with a named photographer",
+      "Seasonal campaigns and launches",
+      "Community care",
+      "Paid social management",
+      "Monthly report and review",
+    ],
+    accent: "#b2546a",
+  },
+  {
+    slug: "branding",
+    number: "02",
     title: "Brand Strategy & Rebranding",
     short: "Logo design and branding for businesses in Zimbabwe and South Africa: identities that feel considered and premium.",
     description:
@@ -30,7 +50,7 @@ export const services: Service[] = [
   },
   {
     slug: "web",
-    number: "02",
+    number: "03",
     title: "Website Design, Build & Rebuild",
     short: "Website design in Zimbabwe and South Africa: beautiful, fast sites that turn visitors into enquiries.",
     description:
@@ -47,7 +67,7 @@ export const services: Service[] = [
   },
   {
     slug: "seo",
-    number: "03",
+    number: "04",
     title: "SEO",
     short: "Keyword research, on-page optimisation and technical fixes so customers searching on Google can find you.",
     description:
@@ -64,7 +84,7 @@ export const services: Service[] = [
   },
   {
     slug: "ads",
-    number: "04",
+    number: "05",
     title: "Paid Advertising",
     short: "Paid campaigns on Meta, Google & TikTok — planned, set up, run and optimised, with clear reporting on what each campaign brings in.",
     description:
@@ -78,24 +98,6 @@ export const services: Service[] = [
       "Monthly performance reports",
     ],
     accent: "#3a5f9a",
-  },
-  {
-    slug: "social",
-    number: "05",
-    title: "Social Media Management",
-    short: "Social media management in Zimbabwe and South Africa: coordinated content that makes a feed look like a brand.",
-    description:
-      "Content planning, post design, captions, Stories and Reels covers, and monthly posting schedules for Instagram and Facebook.",
-    deliverables: [
-      "Instagram grid & feed design",
-      "Facebook promotional posts",
-      "Stories & Reels covers",
-      "Captions & hashtag strategy",
-      "Monthly content calendars",
-      "Campaign planning",
-      "Monthly reporting (full management)",
-    ],
-    accent: "#b2546a",
   },
   {
     slug: "content",
