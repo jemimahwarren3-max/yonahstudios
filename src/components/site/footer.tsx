@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Dove } from "@/components/brand/dove";
-import { Container } from "./container";
 import { nav, site, whatsappLink, mailtoLink } from "@/lib/site";
 
 const year = new Date().getFullYear();
@@ -8,7 +7,7 @@ const year = new Date().getFullYear();
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background">
-      <Container className="py-14 sm:py-20">
+      <div className="px-3 py-14 sm:px-5 sm:py-20">
         {/* Top row */}
         <div className="grid gap-10 sm:grid-cols-[1fr_auto_auto] sm:items-start sm:gap-16">
           {/* Brand */}
@@ -70,7 +69,7 @@ export function SiteFooter() {
             {site.locations}
           </p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }
