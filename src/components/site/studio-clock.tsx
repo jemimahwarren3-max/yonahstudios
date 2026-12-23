@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export function StudioClock() {
+export function StudioClock({ className }: { className?: string }) {
   const [time, setTime] = useState<string>("");
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function StudioClock() {
   }, []);
 
   return (
-    <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+    <span className={className ?? "font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"}>
       ZW · ZA · {time ? `${time} CAT` : "CAT"}
     </span>
   );

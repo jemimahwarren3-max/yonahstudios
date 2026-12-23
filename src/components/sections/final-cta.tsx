@@ -1,13 +1,9 @@
-"use client";
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
-import { Container } from "@/components/ui/container";
+import Link from "next/link";
+import { Reveal } from "@/components/motion/reveal";
 import { whatsappLink } from "@/lib/site";
 import { StudioClock } from "@/components/site/studio-clock";
 
+/** Closing invitation on the dark gallery band. */
 export function FinalCTA({
   heading = "Accepting a limited number of clients for 2027.",
   text = "Tell us about your brand and where it is going. Every engagement starts with a consultation and a written proposal.",
@@ -15,95 +11,41 @@ export function FinalCTA({
   heading?: string;
   text?: string;
 }) {
-  const blockRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!blockRef.current) return;
-    if (prefersReducedMotion()) return;
-
-    // The whole block lifts up and reveals — the closing punch
-    gsap.from(blockRef.current, {
-      opacity: 0,
-      y: 48,
-      scale: 0.98,
-      duration: 0.9,
-      ease: "expo.out",
-      scrollTrigger: {
-        trigger: blockRef.current,
-        start: "top 85%",
-      },
-    });
-
-    // Heading slides up with slight delay
-    const h2 = blockRef.current.querySelector("h2");
-    if (h2) {
-      gsap.from(h2, {
-        opacity: 0,
-        y: 20,
-        duration: 0.7,
-        delay: 0.15,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: blockRef.current,
-          start: "top 85%",
-        },
-      });
-    }
-
-    // CTAs pop in last
-    const ctaRow = blockRef.current.querySelector("[data-cta-row]");
-    if (ctaRow) {
-      gsap.from(ctaRow.children, {
-        opacity: 0,
-        y: 12,
-        duration: 0.5,
-        stagger: 0.08,
-        delay: 0.3,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: blockRef.current,
-          start: "top 85%",
-        },
-      });
-    }
-  }, { scope: blockRef });
-
   return (
-    <section className="pb-20 sm:pb-32">
-      <Container>
-        <div ref={blockRef} className="border border-border bg-foreground px-8 py-20 sm:px-16 sm:py-28">
-          <div className="mb-12 flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-background/40">
-              Yonah Studios
-            </span>
-            <StudioClock />
-          </div>
+    <section className="band-ink py-28 sm:py-40">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="flex items-center justify-between border-b border-[var(--band-rule)] pb-6">
+          <span className="label text-[var(--bronze-light)]">Consultations</span>
+          <StudioClock className="label text-[var(--band-quiet)]" />
+        </div>
 
-          <h2 className="max-w-3xl font-heading text-[clamp(2rem,4.5vw,4rem)] font-bold leading-[0.95] tracking-tight text-background">
+        <Reveal className="mt-16 grid gap-12 lg:grid-cols-12">
+          <h2 className="font-heading text-[clamp(2.75rem,6.4vw,6.5rem)] leading-[0.98] tracking-[-0.035em] text-[var(--band-paper)] lg:col-span-9">
             {heading}
           </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/60">
-            {text}
-          </p>
-
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row" data-cta-row>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-background px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-foreground transition-opacity hover:opacity-80"
-            >
-              Chat on WhatsApp →
-            </a>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-background/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.06em] text-background transition-colors hover:border-background"
-            >
-              Request a consultation →
-            </a>
+          <div className="flex flex-col justify-end gap-8 lg:col-span-3">
+            <p className="text-base leading-relaxed text-[var(--band-quiet)]">{text}</p>
+            <div className="flex flex-col gap-4">
+              <Link
+                href="/contact"
+                className="group inline-flex min-h-11 items-center justify-between gap-3 rounded-full bg-[var(--band-paper)] px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-[var(--band-ink)] transition-colors duration-300 hover:bg-[var(--bronze-light)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--bronze-light)]"
+              >
+                Request a consultation
+                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </Link>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-11 items-center justify-between gap-3 rounded-full border border-[var(--band-rule)] px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-[var(--band-paper)] transition-colors duration-300 hover:border-[var(--bronze-light)] hover:text-[var(--bronze-light)]"
+              >
+                WhatsApp the founder
+                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+              </a>
+            </div>
           </div>
-        </div>
-      </Container>
+        </Reveal>
+      </div>
     </section>
   );
 }

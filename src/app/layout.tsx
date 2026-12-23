@@ -16,6 +16,7 @@ import { ThemeProvider } from "@/components/site/theme-provider";
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
@@ -71,15 +72,15 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Yonah Studios",
-    title: "Brand, Web & Social Media in Zimbabwe | Yonah Studios",
+    title: "Yonah Studios | Social Media Direction and Brand Design for Premium Brands",
     description:
-      "Design that gets noticed. Content that gets results. Yonah Studios creates brands, websites and social content for businesses across Zimbabwe.",
+      "An independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with identities and websites to match.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand, Web & Social Media in Zimbabwe | Yonah Studios",
+    title: "Yonah Studios | Social Media Direction and Brand Design for Premium Brands",
     description:
-      "Design that gets noticed. Content that gets results. Yonah Studios creates brands, websites and social content for businesses across Zimbabwe.",
+      "An independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with identities and websites to match.",
   },
 };
 

@@ -32,11 +32,11 @@ export function PieceCard({
         />
       </div>
       {showMeta && (
-        <div className="mt-4 flex items-baseline justify-between gap-4">
-          <h3 className="font-heading text-xl leading-tight text-foreground transition-colors duration-200 group-hover:text-accent">
+        <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-border pt-3">
+          <h3 className="font-heading text-[1.4rem] leading-tight text-foreground transition-colors duration-200 group-hover:text-accent">
             {piece.title}
           </h3>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          <span className="label shrink-0 text-muted-foreground">
             {piece.category}
           </span>
         </div>

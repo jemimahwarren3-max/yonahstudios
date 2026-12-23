@@ -20,12 +20,12 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow={`Our work · ${portfolio.length} pieces`}
-        title="Design that makes people stop and look."
-        intro="Identity and packaging, campaigns, editorial, posters and digital work. Most brands shown are original studio concepts, made to show what we can do for yours."
+        title={<>The work, <em className="italic text-accent">in full.</em></>}
+        intro="Identity, packaging, campaigns, editorial and posters. Most brands shown are original studio concepts, made to show the standard we bring to client work."
       />
 
       <section className="py-12 sm:py-16">
-        <Container>
+        <Container size="wide">
           <PortfolioGallery />
         </Container>
       </section>
@@ -67,10 +67,7 @@ export default function WorkPage() {
         </Container>
       </section>
 
-      <FinalCTA
-        heading="Like what you see? Let's make yours."
-        text="Whether it's a brand-new identity, packaging, a campaign or a website, we'll design it around your business."
-      />
+      <FinalCTA />
     </>
   );
 }

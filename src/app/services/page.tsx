@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, Eyebrow } from "@/components/site/container";
+import { Container } from "@/components/site/container";
+import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
 import { PieceImage } from "@/components/portfolio/piece-card";
@@ -29,44 +30,33 @@ const serviceVisual: Record<string, string> = {
 
 const brandingSet = pick("sunbird-cacao", "baobab-fizz", "medusa-fragrance", "victoria-falls");
 
-const heroPieces: { piece: PortfolioPiece; rotate: number }[] = pick(
-  "sunbird-cacao",
-  "last-lantern",
-  "outrun",
-).map((piece, i) => ({ piece, rotate: [-4, 3, -2][i] }));
+const heroPieces: PortfolioPiece[] = pick("sunbird-cacao", "last-lantern", "outrun");
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="pt-36 pb-16 sm:pt-44 sm:pb-20">
-        <Container>
-          <Reveal className="max-w-4xl">
-            <Eyebrow>Services</Eyebrow>
-            <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              Brand, social and web for premium hospitality, wellness and design brands.
-            </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              We start by studying your business, your customers and your
-              competitors. Then we build your brand, website and marketing
-              around what we learn. Based in Zimbabwe, working with clients
-              in Zimbabwe, South Africa and worldwide, remotely.
-            </p>
-            <div className="mt-9">
-              <ButtonLink href={whatsappLink()} external>
-                Request a consultation
-              </ButtonLink>
-            </div>
-          </Reveal>
+      <PageHeader
+        eyebrow="Services"
+        title={<>Brand, social and web for brands <em className="italic text-accent">worth choosing.</em></>}
+        intro="We study your business, your guests and your competitors first, then build your brand, feed and website around what we learn. Every engagement starts with a consultation."
+      >
+        <div className="mt-10">
+          <ButtonLink href="/contact">Request a consultation</ButtonLink>
+        </div>
+      </PageHeader>
 
-          <div className="mt-10 grid grid-cols-3 gap-5 sm:mt-14 sm:gap-8">
-            {heroPieces.map((h, i) => (
-              <Reveal key={h.piece.slug} delay={i * 0.1}>
-                <Link
-                  href={`/work/${h.piece.slug}`}
-                  className="block shadow-[0_30px_60px_-30px_rgba(20,20,19,0.45)] transition-transform duration-500 hover:scale-[1.03]"
-                  style={{ transform: `rotate(${h.rotate}deg)` }}
-                >
-                  <PieceImage piece={h.piece} sizes="33vw" priority />
+      <section className="pb-8">
+        <Container size="wide">
+          <div className="grid grid-cols-3 gap-4 sm:gap-8">
+            {heroPieces.map((piece, i) => (
+              <Reveal key={piece.slug} delay={i * 0.1} className={i === 1 ? "sm:mt-16" : ""}>
+                <Link href={`/work/${piece.slug}`} className="group block overflow-hidden">
+                  <PieceImage
+                    piece={piece}
+                    sizes="33vw"
+                    priority
+                    className="transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                  />
                 </Link>
               </Reveal>
             ))}
@@ -88,12 +78,7 @@ export default function ServicesPage() {
                     }`}
                   >
                     <div>
-                      <span
-                        className="font-heading text-2xl font-bold"
-                        style={{ color: service.accent }}
-                      >
-                        {service.number}
-                      </span>
+                      <span className="label text-accent">{service.number}</span>
                       <h2 className="mt-3 text-3xl tracking-tight text-charcoal sm:text-4xl">
                         {service.title}
                       </h2>
@@ -150,10 +135,7 @@ export default function ServicesPage() {
       </section>
 
       <ProcessSection />
-      <FinalCTA
-        heading="Accepting a limited number of clients for 2027."
-        text="Tell us about your brand and where it is going. We'll arrange a consultation, then send a written proposal."
-      />
+      <FinalCTA />
     </>
   );
 }
