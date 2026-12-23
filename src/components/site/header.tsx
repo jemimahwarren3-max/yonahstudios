@@ -33,7 +33,7 @@ export function SiteHeader() {
         "fixed inset-x-0 z-50 transition-all duration-500",
         PROMO_ACTIVE ? "top-9" : "top-0",
         scrolled
-          ? "border-b border-border bg-background"
+          ? "bg-background/90 backdrop-blur-md"
           : "bg-transparent"
       )}
     >
@@ -63,7 +63,7 @@ export function SiteHeader() {
 
         <Link
           href="/contact"
-          className="hidden text-[15px] font-medium text-foreground underline underline-offset-4 hover:no-underline md:inline"
+          className="hidden rounded-full bg-foreground px-5 py-2.5 text-[15px] font-semibold text-background hover:opacity-85 md:inline-flex"
         >
           Start a project
         </Link>

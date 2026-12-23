@@ -10,34 +10,25 @@ html {
 }
 
 :root,
-[data-theme="light"] {
-  --background: #F2F1EC;
-  --foreground: #121211;
-  --muted: #E6E4DD;
-  --muted-foreground: #5E5D58;
-  --border: rgba(18, 18, 17, 0.14);
-  --accent: #121211;
-  --accent-foreground: #F2F1EC;
-  --ring: #121211;
-  --terracotta: #121211;
-  --charcoal: #121211;
-  --cobalt: #121211;
-  --coral: #121211;
-}
-
+[data-theme="light"],
 [data-theme="dark"] {
-  --background: #121211;
-  --foreground: #F2F1EC;
-  --muted: #1D1D1B;
-  --muted-foreground: #A3A19A;
-  --border: rgba(242, 241, 236, 0.16);
-  --accent: #F2F1EC;
-  --accent-foreground: #121211;
-  --ring: #F2F1EC;
-  --terracotta: #F2F1EC;
-  --charcoal: #F2F1EC;
-  --cobalt: #F2F1EC;
-  --coral: #F2F1EC;
+  /* One calm light theme; the theme switch was removed from the header. */
+  color-scheme: light;
+  --background: #EDEDEA;
+  --foreground: #111110;
+  --card: #FFFFFF;
+  --muted: #E3E3DF;
+  --muted-foreground: #5C5C57;
+  --border: rgba(17, 17, 16, 0.13);
+  --accent: #111110;
+  --accent-foreground: #FFFFFF;
+  --ring: #FF5A1F;
+  --terracotta: #111110;
+  --charcoal: #111110;
+  --cobalt: #111110;
+  --coral: #111110;
+  /* The one sharp accent, taken from the orange in the Outrun piece. */
+  --pop: #FF5A1F;
 }
 
 body {
@@ -66,3 +57,19 @@ h1 em, h2 em, h3 em, h4 em, blockquote em, p em {
 }
 
 .band-ink::after { display: none; }
+
+/* Numbers filled with a piece of the studio's own work. */
+.image-numeral {
+  background-image: var(--numeral-image);
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.marquee { animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+.faq summary::-webkit-details-marker { display: none; }

@@ -2,7 +2,7 @@ export const faqs = [
   {
     question: "What does Yonah Studios do?",
     answer:
-      "Yonah Studios is an independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with brand identity and websites to match. We work with lodges, restaurants, clinics, and design and heritage brands across Zimbabwe, South Africa and remotely.",
+      "Yonah Studios is an independent studio that art-directs and runs social media for a small number of premium brands, with brand identity and websites to match. We work with hospitality, food, beauty, health and lifestyle brands, mostly remotely.",
   },
   {
     question: "How much does it cost to work with Yonah Studios?",
@@ -30,8 +30,8 @@ export const faqs = [
       "It starts with a consultation call, followed by a short assessment of your brand and a written proposal. Once agreed, we build your brand foundation for social and then manage your channels month by month, with a review every quarter.",
   },
   {
-    question: "Do you only work with businesses in Zimbabwe?",
+    question: "Where do you work?",
     answer:
-      "No. We work with brands wherever they are, mostly remotely.",
+      "Wherever our clients are. Most of the work is done remotely, with content days on location where they matter.",
   },
 ];
