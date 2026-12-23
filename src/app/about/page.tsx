@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import { PieceImage } from "@/components/portfolio/piece-card";
 import { getPiece } from "@/lib/data/portfolio";
 
-const aboutPiece = getPiece("kopje-coffee");
+const aboutPiece = getPiece("sunbird-cacao");
 
 export const metadata: Metadata = {
   title: "About",
@@ -92,9 +92,9 @@ export default function AboutPage() {
                 Every piece designed to feel like one considered brand.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Kopje Coffee Roasters is one example: a single mark and a
-                burnt-clay palette carried across bags, cups, cards and a wax
-                stamp, so every touchpoint feels like the same brand.
+                Sunbird Cacao is one example: hand-painted sunbirds and msasa
+                blooms in jewel colours, repeated across a range of wrappers so
+                every bar feels like part of the same brand.
               </p>
               <div className="mt-8">
                 <ButtonLink href="/work" variant="outline">

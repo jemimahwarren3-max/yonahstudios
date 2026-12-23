@@ -151,11 +151,10 @@ function WebShowcase() {
             Sites that look as good as the business behind them.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            A lodge concept and three websites we have built and launched for
-            clients.
+            Three websites we have built and launched for clients.
           </p>
         </Reveal>
-        <div className="mt-9 grid gap-8 sm:mt-12 sm:grid-cols-2">
+        <div className="mt-9 grid gap-8 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {stone && (
             <Reveal className="sm:row-span-2">
               <Link href={`/work/${stone.slug}`} className="group block">
@@ -234,12 +233,12 @@ function BrandingShowcase() {
 }
 
 const socialPieces = pick(
-  "crumb-bakery",
-  "melt-season",
-  "pick-your-mood",
-  "sweet-escape",
-  "pop-the-next-chapter",
+  "cheat-day",
   "burger-vs-pizza",
+  "happy-food",
+  "cheers-to-us",
+  "headphones-on",
+  "go-with-the-flow",
 );
 
 function SocialShowcase() {

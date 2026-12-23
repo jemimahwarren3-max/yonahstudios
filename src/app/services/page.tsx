@@ -19,20 +19,20 @@ export const metadata: Metadata = {
 
 /** Portfolio piece shown beside each service. Branding shows a set of four. */
 const serviceVisual: Record<string, string> = {
-  web: "stone-and-sky",
-  seo: "pick-your-mood",
-  ads: "fly-into-bloom",
-  social: "crumb-bakery",
-  content: "indigo",
-  uiux: "sprout-app",
+  web: "last-lantern",
+  seo: "headphones-on",
+  ads: "outrun",
+  social: "cheat-day",
+  content: "cheers-to-us",
+  uiux: "blue-hour-jazz",
 };
 
-const brandingSet = pick("kopje-coffee", "sunbird-cacao", "marula-gold", "msasa-skincare");
+const brandingSet = pick("sunbird-cacao", "baobab-fizz", "medusa-fragrance", "victoria-falls");
 
 const heroPieces: { piece: PortfolioPiece; rotate: number }[] = pick(
-  "stone-and-sky",
   "sunbird-cacao",
-  "fly-into-bloom",
+  "last-lantern",
+  "outrun",
 ).map((piece, i) => ({ piece, rotate: [-4, 3, -2][i] }));
 
 export default function ServicesPage() {

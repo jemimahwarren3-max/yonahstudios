@@ -8,7 +8,7 @@ import { PieceImage } from "@/components/portfolio/piece-card";
 import { site, whatsappLink, mailtoLink } from "@/lib/site";
 import { pick } from "@/lib/data/portfolio";
 
-const contactPieces = pick("kopje-coffee", "indigo", "sunbird-cacao", "stone-and-sky");
+const contactPieces = pick("sunbird-cacao", "last-lantern", "medusa-fragrance", "outrun");
 
 export const metadata: Metadata = {
   title: "Contact",
