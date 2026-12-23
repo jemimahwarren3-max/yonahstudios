@@ -48,7 +48,7 @@ export function StudioHero() {
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 42vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <span className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-full bg-white/95 px-5 py-3 text-[15px] font-semibold text-[#111]">
             Outrun campaign
