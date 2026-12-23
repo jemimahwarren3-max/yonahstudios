@@ -25,11 +25,12 @@ export default function ContactPage() {
           <Reveal>
             <Eyebrow>Contact</Eyebrow>
             <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              Let&apos;s start something.
+              Request a consultation.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Tell us a little about your business and what you need. We&apos;ll
-              get back to you with next steps, and an honest, clear quote.
+              Tell us about your brand and where it is going. We reply within
+              one working day to arrange a short call, then send a written
+              proposal.
             </p>
           </Reveal>
         </Container>
@@ -83,8 +84,8 @@ export default function ContactPage() {
                     Prefer to chat?
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    The fastest way to reach us is WhatsApp. We&apos;re happy to
-                    talk through your idea before you commit to anything.
+                    WhatsApp reaches the founder directly. The first
+                    conversation is free and comes with no obligation.
                   </p>
                   <div className="mt-5 space-y-3">
                     <a
@@ -118,13 +119,13 @@ export default function ContactPage() {
                   <div className="flex items-center gap-2">
                     <MapPin className="h-3.5 w-3.5 text-terracotta" />
                     <h2 className="eyebrow text-muted-foreground">
-                      Based remotely
+                      Based in Gweru, Zimbabwe
                     </h2>
                   </div>
                   <p className="mt-3 text-charcoal">{site.locations}</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Everything is delivered online, so we can work with you
-                    wherever you are.
+                    Most of the work is done remotely, with content days on
+                    location where they matter.
                   </p>
                 </div>
               </div>
