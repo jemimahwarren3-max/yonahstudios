@@ -13,7 +13,7 @@ import { services } from "@/lib/data/services";
 export const metadata: Metadata = {
   title: "Brand, Web, Ads & Social Media Services",
   description:
-    "Social media direction, brand identity, websites, search and paid social for premium brands in Zimbabwe, South Africa and remotely.",
+    "Social media direction, brand identity, websites, search and paid social for premium brands.",
   alternates: { canonical: "/services" },
 };
 

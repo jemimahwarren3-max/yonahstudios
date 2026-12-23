@@ -18,16 +18,6 @@ export function JsonLd() {
         email: site.email,
         telephone: `+${site.phoneRaw}`,
         foundingDate: "2024",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Zimbabwe",
-          addressCountry: "ZW",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: -19.45,
-          longitude: 29.8167,
-        },
         areaServed: [
           { "@type": "Country", name: "Zimbabwe" },
           { "@type": "Country", name: "South Africa" },

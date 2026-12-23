@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s · Yonah Studios",
   },
   description:
-    "Yonah Studios is an independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with brand identity and websites to match. Zimbabwe, South Africa and remote.",
+    "Yonah Studios is an independent, founder-led studio that art-directs and runs social media for a small number of premium brands, with brand identity and websites to match.",
   keywords: [
     "web design Zimbabwe",
     "website design Zimbabwe",

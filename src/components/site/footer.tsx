@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Dove } from "@/components/brand/dove";
 import { Container } from "./container";
 import { nav, site, whatsappLink, mailtoLink } from "@/lib/site";
-import { StudioClock } from "@/components/site/studio-clock";
 
 const year = new Date().getFullYear();
 
@@ -70,7 +69,6 @@ export function SiteFooter() {
             <span className="mx-2 text-accent">·</span>
             {site.locations}
           </p>
-          <StudioClock />
         </div>
       </Container>
     </footer>

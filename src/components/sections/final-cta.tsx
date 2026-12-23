@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { whatsappLink } from "@/lib/site";
-import { StudioClock } from "@/components/site/studio-clock";
 
 /** Closing invitation on the dark gallery band. */
 export function FinalCTA({
@@ -16,7 +15,6 @@ export function FinalCTA({
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
         <div className="flex items-center justify-between border-b border-[var(--band-rule)] pb-6">
           <span className="label text-[var(--bronze-light)]">Consultations</span>
-          <StudioClock className="label text-[var(--band-quiet)]" />
         </div>
 
         <Reveal className="mt-16 grid gap-12 lg:grid-cols-12">

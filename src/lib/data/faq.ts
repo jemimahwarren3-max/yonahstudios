@@ -32,6 +32,6 @@ export const faqs = [
   {
     question: "Do you only work with businesses in Zimbabwe?",
     answer:
-      "No. We're based in Zimbabwe and work with brands across Zimbabwe, South Africa and further afield, mostly remotely.",
+      "No. We work with brands wherever they are, mostly remotely.",
   },
 ];

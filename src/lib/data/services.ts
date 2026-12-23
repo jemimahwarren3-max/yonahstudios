@@ -13,7 +13,7 @@ export const services: Service[] = [
     slug: "social",
     number: "01",
     title: "Social Media Direction",
-    short: "Art-directed social media for premium brands in Zimbabwe, South Africa and remotely: strategy, monthly brand editorial, content days, community care and reporting.",
+    short: "Art-directed social media for premium brands: strategy, monthly brand editorial, content days, community care and reporting.",
     description:
       "We set the visual system and voice for your channels, then art-direct and run them every month: posts, stories, Reels, seasonal campaigns and replies, each approved by you before it goes out.",
     deliverables: [
@@ -33,7 +33,7 @@ export const services: Service[] = [
     slug: "branding",
     number: "02",
     title: "Brand Strategy & Rebranding",
-    short: "Logo design and branding for businesses in Zimbabwe and South Africa: identities that feel considered and premium.",
+    short: "Logo design and branding for premium businesses: identities that feel considered and premium.",
     description:
       "We study your business and rebuild your identity: logo, colours, typography, and a brand guide your team can use.",
     deliverables: [
@@ -52,7 +52,7 @@ export const services: Service[] = [
     slug: "web",
     number: "03",
     title: "Website Design, Build & Rebuild",
-    short: "Website design in Zimbabwe and South Africa: beautiful, fast sites that turn visitors into enquiries.",
+    short: "Website design: beautiful, fast sites that turn visitors into enquiries.",
     description:
       "New websites and full rebuilds, from landing pages and business sites to multi-page company sites and online stores. Built to load fast and work well on phones.",
     deliverables: [

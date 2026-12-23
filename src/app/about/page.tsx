@@ -16,7 +16,7 @@ const aboutPiece = getPiece("sunbird-cacao");
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Yonah Studios is an independent, founder-led studio in Gweru, Zimbabwe, led by Jemimah Warren. It art-directs and runs social media for a small number of premium brands.",
+    "Yonah Studios is an independent studio that art-directs and runs social media for a small number of premium brands.",
   alternates: { canonical: "/about" },
 };
 
@@ -61,12 +61,10 @@ export default function AboutPage() {
                 what they find when they arrive.&rdquo;
               </p>
               <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
-                Yonah Studios is led by its founder, Jemimah Warren, who leads
-                every engagement personally, from strategy and art direction to
-                the final post. Where a project needs photography or film, she
-                brings in named partners and says so in the proposal. The studio
-                is based in Gweru, Zimbabwe, and works with a small number of
-                premium brands across Southern Africa and remotely.
+                Every engagement is led personally, from strategy and art direction
+                to the final post. Where a project needs photography or film, we
+                bring in named partners and say so in the proposal. The studio
+                works with a small number of premium brands at a time.
               </p>
             </Reveal>
             <Reveal delay={0.1} className="self-center">

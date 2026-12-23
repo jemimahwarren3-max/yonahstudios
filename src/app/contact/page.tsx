@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageCircle, Mail, MapPin } from "lucide-react";
+import { MessageCircle, Mail } from "lucide-react";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/site/page-header";
@@ -104,20 +104,6 @@ export default function ContactPage() {
                       </span>
                     </a>
                   </div>
-                </div>
-
-                <div className="border border-border p-7">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 text-terracotta" />
-                    <h2 className="eyebrow text-muted-foreground">
-                      Based in Gweru, Zimbabwe
-                    </h2>
-                  </div>
-                  <p className="mt-3 text-charcoal">{site.locations}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Most of the work is done remotely, with content days on
-                    location where they matter.
-                  </p>
                 </div>
               </div>
             </Reveal>

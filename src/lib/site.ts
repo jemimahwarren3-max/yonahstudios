@@ -4,12 +4,12 @@ export const site = {
   url: "https://www.yonahstudios.com",
   tagline: "Design and social media for brands people choose on sight.",
   description:
-    "Social media direction, brand identity and digital experiences for premium brands. Zimbabwe, South Africa and remote.",
+    "Social media direction, brand identity and digital experiences for premium brands.",
   email: "contact@yonahstudios.com",
   // Display + raw (digits only) for wa.me / tel: links
   phoneDisplay: "+263 77 672 7967",
   phoneRaw: "263776727967",
-  locations: "Zimbabwe · South Africa · Worldwide (remote)",
+  locations: "Working with brands worldwide",
   parent: "A Yonah Labs company",
 } as const;
 

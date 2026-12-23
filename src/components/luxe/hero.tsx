@@ -22,8 +22,6 @@ export function LuxeHero() {
           style={{ "--fade-delay": "100ms" } as CSSProperties}
         >
           <span className="label">Independent studio</span>
-          <span className="label">Gweru, Zimbabwe</span>
-          <span className="label">South Africa and remote</span>
           <span className="label ml-auto text-accent">Accepting clients for 2027</span>
         </div>
 
