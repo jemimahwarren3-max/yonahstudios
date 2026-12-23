@@ -6,10 +6,9 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { nav, whatsappLink } from "@/lib/site";
+import { nav } from "@/lib/site";
 import { PROMO_ACTIVE } from "@/lib/promo";
 import { cn } from "@/lib/utils";
-import { ThemeSwitcher } from "@/components/site/theme-switcher";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -34,11 +33,11 @@ export function SiteHeader() {
         "fixed inset-x-0 z-50 transition-all duration-500",
         PROMO_ACTIVE ? "top-9" : "top-0",
         scrolled
-          ? "border-b border-border/40 bg-background/80 backdrop-blur-xl"
+          ? "border-b border-border bg-background"
           : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <div className="flex h-16 items-center justify-between px-3 sm:px-5">
         <Logo />
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -50,11 +49,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative text-[13px] font-medium uppercase tracking-[0.08em] transition-colors",
-                  "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  "text-[15px] font-medium transition-colors underline-offset-4",
                   active
-                    ? "text-foreground after:scale-x-100 after:bg-accent"
-                    : "text-muted-foreground hover:text-foreground after:bg-foreground/40"
+                    ? "text-foreground underline"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {item.label}
@@ -63,19 +61,12 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Theme switcher + CTA */}
-        <div className="hidden items-center gap-3 md:flex">
-          <ThemeSwitcher />
-          <Link
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-background transition-opacity duration-200 hover:opacity-80"
-          >
-            Request a consultation
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-          </Link>
-        </div>
+        <Link
+          href="/contact"
+          className="hidden text-[15px] font-medium text-foreground underline underline-offset-4 hover:no-underline md:inline"
+        >
+          Start a project
+        </Link>
 
         <button
           type="button"
@@ -119,7 +110,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block py-2 font-heading text-5xl font-bold tracking-tight text-foreground transition-colors hover:text-accent"
+                    className="block py-1.5 text-5xl font-semibold tracking-[-0.04em] text-foreground underline-offset-8 hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -129,13 +120,11 @@ export function SiteHeader() {
 
             <div className="px-6 pb-10">
               <Link
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-[0.06em] text-accent-foreground clip-b"
+                className="text-lg font-medium text-foreground underline underline-offset-4"
               >
-                Request a consultation →
+                Start a project
               </Link>
             </div>
           </motion.div>

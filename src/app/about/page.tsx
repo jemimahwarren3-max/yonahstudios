@@ -48,7 +48,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About · The studio"
-        title={<>A founder-led studio for brands that care how they are <em className="italic text-accent">seen.</em></>}
+        title="A small studio for brands that care how they are seen."
       />
 
       <section className="pb-8 pt-4">
@@ -143,10 +143,7 @@ export default function AboutPage() {
           <Stagger className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:mt-14 sm:grid-cols-2">
             {principles.map((p) => (
               <StaggerItem key={p.title} className="bg-background p-8">
-                <div className="flex h-10 w-10 items-center justify-center bg-terracotta/10 text-terracotta">
-                  <p.icon className="h-4 w-4" />
-                </div>
-                <h3 className="mt-4 font-heading text-xl font-bold text-charcoal">
+                <h3 className=" font-heading text-xl font-bold text-charcoal">
                   {p.title}
                 </h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">

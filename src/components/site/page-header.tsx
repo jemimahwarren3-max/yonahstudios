@@ -1,38 +1,29 @@
 import { type ReactNode } from "react";
-import { Container } from "./container";
-import { Reveal } from "@/components/motion/reveal";
 
+/** Plain page opening: a large title with a short line beside it. */
 export function PageHeader({
-  eyebrow,
   title,
   intro,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   intro?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="pt-32 pb-8 sm:pt-40">
-      <Container size="wide">
-        <Reveal>
-          <div className="border-b border-border pb-5">
-            <span className="label text-muted-foreground">{eyebrow}</span>
-          </div>
-          <div className="grid gap-8 pt-10 lg:grid-cols-12 lg:gap-10">
-            <h1 className="font-heading text-[clamp(2.9rem,6.6vw,6.75rem)] leading-[0.98] tracking-[-0.035em] text-foreground lg:col-span-9">
-              {title}
-            </h1>
-            {intro && (
-              <p className="max-w-md self-end text-[1.0625rem] leading-relaxed text-muted-foreground lg:col-span-3">
-                {intro}
-              </p>
-            )}
-          </div>
-          {children}
-        </Reveal>
-      </Container>
+    <section className="px-3 pb-10 pt-28 sm:px-5 sm:pb-14 sm:pt-36">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <h1 className="max-w-[18ch] text-[clamp(2.4rem,6.2vw,6rem)] font-semibold leading-[0.97] tracking-[-0.045em] text-foreground lg:col-span-8">
+          {title}
+        </h1>
+        {intro && (
+          <p className="max-w-md self-end text-[1.0625rem] leading-relaxed text-muted-foreground lg:col-span-4">
+            {intro}
+          </p>
+        )}
+      </div>
+      {children}
     </section>
   );
 }

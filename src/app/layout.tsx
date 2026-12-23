@@ -1,36 +1,18 @@
 import type { Metadata } from "next";
-import {
-  Instrument_Serif,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./luxe.css";
+import "./studio.css";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { PromoBanner } from "@/components/site/promo-banner";
 import { JsonLd } from "@/components/site/json-ld";
 import { LenisProvider } from "@/components/site/lenis-provider";
-import { Cursor } from "@/components/site/cursor";
 import { ThemeProvider } from "@/components/site/theme-provider";
 
-const instrumentSerif = Instrument_Serif({
+const studioSans = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-studio",
   display: "swap",
 });
 
@@ -86,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F6F5F1",
+  themeColor: "#F2F1EC",
 };
 
 const themeInitScript = `(function(){try{var s=localStorage.getItem('yonah-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
@@ -96,14 +78,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${studioSans.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider>
-          <Cursor />
           <JsonLd />
           <PromoBanner />
           <LenisProvider>

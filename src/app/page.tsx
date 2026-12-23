@@ -1,18 +1,19 @@
-import { LuxeHero } from "@/components/luxe/hero";
-import { LuxeStatement } from "@/components/luxe/statement";
-import { LuxeSelectedWork } from "@/components/luxe/selected-work";
-import { LuxeServicesIndex } from "@/components/luxe/services-index";
-import { LuxeMethod } from "@/components/luxe/method";
+import { StudioIntro } from "@/components/studio/intro";
+import { WorkGrid } from "@/components/studio/work-grid";
+import { StudioDisciplines } from "@/components/studio/disciplines";
 import { FinalCTA } from "@/components/sections/final-cta";
 
 export default function Home() {
   return (
     <>
-      <LuxeHero />
-      <LuxeStatement />
-      <LuxeSelectedWork />
-      <LuxeServicesIndex />
-      <LuxeMethod />
+      <StudioIntro />
+      <section id="work" aria-label="Work" className="scroll-mt-20 px-3 pb-20 sm:px-5 sm:pb-28">
+        <WorkGrid />
+        <p className="mt-12 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+          Most brands shown are studio concepts, made to show the standard we bring to client work.
+        </p>
+      </section>
+      <StudioDisciplines />
       <FinalCTA />
     </>
   );

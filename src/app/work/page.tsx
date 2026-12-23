@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/motion/reveal";
-import { PortfolioGallery } from "@/components/portfolio/portfolio-gallery";
+import { WorkGrid } from "@/components/studio/work-grid";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { portfolio } from "@/lib/data/portfolio";
 import { liveProjects } from "@/lib/data/work";
@@ -20,14 +20,12 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow={`Our work · ${portfolio.length} pieces`}
-        title={<>The work, <em className="italic text-accent">in full.</em></>}
-        intro="Identity, packaging, campaigns, editorial and posters. Most brands shown are original studio concepts, made to show the standard we bring to client work."
+        title="Selected work"
+        intro="Identity, packaging, campaigns, editorial and posters. Most brands shown are studio concepts, made to show the standard we bring to client work."
       />
 
-      <section className="py-12 sm:py-16">
-        <Container size="wide">
-          <PortfolioGallery />
-        </Container>
+      <section className="px-3 pb-20 sm:px-5 sm:pb-28">
+        <WorkGrid />
       </section>
 
       <section className="border-t border-border py-16 sm:py-24">

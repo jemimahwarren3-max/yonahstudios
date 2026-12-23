@@ -6,7 +6,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
 import { PieceImage } from "@/components/portfolio/piece-card";
 import { getPiece, pick, type PortfolioPiece } from "@/lib/data/portfolio";
-import { LuxeMethod } from "@/components/luxe/method";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { services } from "@/lib/data/services";
 
@@ -36,7 +35,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title={<>Brand, social and web for brands <em className="italic text-accent">worth choosing.</em></>}
+        title="Social media, brand identity and websites."
         intro="We study your business, your guests and your competitors first, then build your brand, feed and website around what we learn. Every engagement starts with a consultation."
       >
         <div className="mt-10">
@@ -133,7 +132,6 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <LuxeMethod />
       <FinalCTA />
     </>
   );

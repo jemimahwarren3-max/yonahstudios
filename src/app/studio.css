@@ -1,0 +1,68 @@
+/*
+ * Studio direction, Dec 2026: the work is the colour, the type is one plain
+ * grotesque, and nothing on the page is there only to decorate.
+ * Loaded after globals.css and luxe.css so it wins.
+ */
+html {
+  --font-instrument-serif: var(--font-studio);
+  --font-jakarta: var(--font-studio);
+  --font-jetbrains: var(--font-studio);
+}
+
+:root,
+[data-theme="light"] {
+  --background: #F2F1EC;
+  --foreground: #121211;
+  --muted: #E6E4DD;
+  --muted-foreground: #5E5D58;
+  --border: rgba(18, 18, 17, 0.14);
+  --accent: #121211;
+  --accent-foreground: #F2F1EC;
+  --ring: #121211;
+  --terracotta: #121211;
+  --charcoal: #121211;
+  --cobalt: #121211;
+  --coral: #121211;
+}
+
+[data-theme="dark"] {
+  --background: #121211;
+  --foreground: #F2F1EC;
+  --muted: #1D1D1B;
+  --muted-foreground: #A3A19A;
+  --border: rgba(242, 241, 236, 0.16);
+  --accent: #F2F1EC;
+  --accent-foreground: #121211;
+  --ring: #F2F1EC;
+  --terracotta: #F2F1EC;
+  --charcoal: #F2F1EC;
+  --cobalt: #F2F1EC;
+  --coral: #F2F1EC;
+}
+
+body {
+  font-family: var(--font-studio), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-studio), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* No coloured or italic "accent word" in headings. */
+h1 em, h2 em, h3 em, h4 em, blockquote em, p em {
+  font-style: normal;
+  color: inherit;
+}
+
+/* Small labels read as ordinary text, not spaced-out code. */
+.label, .eyebrow, .font-mono {
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500;
+}
+
+.band-ink::after { display: none; }

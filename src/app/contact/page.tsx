@@ -23,7 +23,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact · Consultations"
-        title={<>Request a <em className="italic text-accent">consultation.</em></>}
+        title="Start a project."
         intro="Tell us about your brand and where it is going. We reply within one working day to arrange a short call, then send a written proposal."
       />
 
