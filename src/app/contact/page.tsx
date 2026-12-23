@@ -47,8 +47,8 @@ export default function ContactPage() {
             <Reveal delay={0.1}>
               <div className="space-y-6">
                 <div className="bg-sand/50 p-5">
-                  <p className="eyebrow text-muted-foreground">
-                    A taste of what you could receive
+                  <p className="label text-muted-foreground">
+                    Selected plates
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     {contactPieces.map((p) => (
