@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Compass, Wrench, ShieldCheck, MessagesSquare } from "lucide-react";
+import { PageHeader } from "@/components/site/page-header";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { LogoStacked } from "@/components/brand/logo";
@@ -45,16 +46,10 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="pt-36 pb-6 sm:pt-44">
-        <Container className="max-w-4xl">
-          <Reveal>
-            <Eyebrow>About</Eyebrow>
-            <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              A founder-led studio for brands that care how they are seen.
-            </h1>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHeader
+        eyebrow="About · The studio"
+        title={<>A founder-led studio for brands that care how they are <em className="italic text-accent">seen.</em></>}
+      />
 
       <section className="pb-8 pt-4">
         <Container>

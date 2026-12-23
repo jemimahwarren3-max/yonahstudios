@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MessageCircle, Mail, MapPin } from "lucide-react";
 import { Container, Eyebrow } from "@/components/site/container";
 import { Reveal } from "@/components/motion/reveal";
+import { PageHeader } from "@/components/site/page-header";
 import { ContactForm } from "@/components/site/contact-form";
 import { PieceImage } from "@/components/portfolio/piece-card";
 import { site, whatsappLink, mailtoLink } from "@/lib/site";
@@ -20,21 +21,11 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="pt-36 pb-6 sm:pt-44">
-        <Container className="max-w-4xl">
-          <Reveal>
-            <Eyebrow>Contact</Eyebrow>
-            <h1 className="mt-6 text-5xl leading-[1.05] tracking-tight text-charcoal sm:text-7xl">
-              Request a consultation.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Tell us about your brand and where it is going. We reply within
-              one working day to arrange a short call, then send a written
-              proposal.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHeader
+        eyebrow="Contact · Consultations"
+        title={<>Request a <em className="italic text-accent">consultation.</em></>}
+        intro="Tell us about your brand and where it is going. We reply within one working day to arrange a short call, then send a written proposal."
+      />
 
       <section className="py-12 sm:py-16">
         <Container>
