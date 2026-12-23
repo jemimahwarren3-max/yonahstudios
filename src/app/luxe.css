@@ -23,7 +23,6 @@
 
 /* Instrument Serif has one weight: never let the browser fake bold. */
 html { font-synthesis-weight: none; }
-h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.025em; }
 
 /* ── Luxe editorial system (Dec 2026) ── */
 :root {
