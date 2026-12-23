@@ -6,10 +6,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/site/cta";
 import { PieceImage } from "@/components/portfolio/piece-card";
 import { getPiece, pick, type PortfolioPiece } from "@/lib/data/portfolio";
-import { ProcessSection } from "@/components/sections/process";
+import { LuxeMethod } from "@/components/luxe/method";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { services } from "@/lib/data/services";
-import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Brand, Web, Ads & Social Media Services",
@@ -134,7 +133,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <ProcessSection />
+      <LuxeMethod />
       <FinalCTA />
     </>
   );

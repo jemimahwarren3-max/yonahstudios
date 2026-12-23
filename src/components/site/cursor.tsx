@@ -60,7 +60,7 @@ export function Cursor() {
         height: 440,
         borderRadius: "50%",
         background:
-          "radial-gradient(circle, oklch(0.86 0.22 134 / 0.10) 0%, oklch(0.86 0.22 134 / 0.04) 40%, transparent 70%)",
+          "radial-gradient(circle, oklch(0.72 0.08 65 / 0.08) 0%, oklch(0.72 0.08 65 / 0.03) 40%, transparent 70%)",
         mixBlendMode: "screen",
         pointerEvents: "none",
         zIndex: 9999,

@@ -5,12 +5,12 @@ import { pick, pieceImage, portfolio } from "@/lib/data/portfolio";
 
 /** Plate positions on a 12-column grid: deliberate scale jumps, one reading path. */
 const layout = [
-  { slug: "sunbird-cacao", cls: "lg:col-span-7", sizes: "(max-width: 1024px) 100vw, 55vw" },
-  { slug: "last-lantern", cls: "lg:col-span-4 lg:col-start-9 lg:mt-40", sizes: "(max-width: 1024px) 80vw, 30vw" },
+  { slug: "sunbird-cacao", cls: "lg:col-span-5 lg:col-start-1", sizes: "(max-width: 1024px) 100vw, 40vw" },
+  { slug: "last-lantern", cls: "lg:col-span-4 lg:col-start-8 lg:mt-48", sizes: "(max-width: 1024px) 80vw, 30vw" },
   { slug: "victoria-falls", cls: "lg:col-span-4 lg:col-start-2", sizes: "(max-width: 1024px) 80vw, 30vw" },
-  { slug: "blue-hour-jazz", cls: "lg:col-span-5 lg:col-start-7 lg:mt-28", sizes: "(max-width: 1024px) 90vw, 40vw" },
-  { slug: "baobab-fizz", cls: "lg:col-span-5 lg:col-start-1 lg:mt-8", sizes: "(max-width: 1024px) 90vw, 40vw" },
-  { slug: "cheers-to-us", cls: "lg:col-span-4 lg:col-start-8 lg:mt-36", sizes: "(max-width: 1024px) 80vw, 30vw" },
+  { slug: "blue-hour-jazz", cls: "lg:col-span-4 lg:col-start-8 lg:mt-28", sizes: "(max-width: 1024px) 90vw, 30vw" },
+  { slug: "baobab-fizz", cls: "lg:col-span-4 lg:col-start-1 lg:mt-8", sizes: "(max-width: 1024px) 90vw, 30vw" },
+  { slug: "cheers-to-us", cls: "lg:col-span-4 lg:col-start-7 lg:mt-36", sizes: "(max-width: 1024px) 80vw, 30vw" },
 ];
 
 /** Selected work, hung like a gallery wall on a dark band. */

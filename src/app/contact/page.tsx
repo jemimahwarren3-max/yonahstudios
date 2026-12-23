@@ -28,7 +28,7 @@ export default function ContactPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <Container>
+        <Container size="wide">
           <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <Reveal>
               <div className="border border-border bg-background p-7 sm:p-10">
