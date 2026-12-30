@@ -18,6 +18,62 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "what-social-media-management-includes",
+    title: "Social Media Management: What It Includes and What to Ask",
+    description:
+      "Thinking of handing your business pages to someone else? Here is what social media management should cover, what to ask first, and the signs it is working.",
+    publishedAt: "2026-12-31",
+    category: "Content & Social",
+    readingTime: "6 min read",
+    intro:
+      "Most business owners know they should post more. Few have the time to plan it, design it, write it, answer every comment and then check whether any of it brought in a customer. That is the work a social media manager takes off your hands. Here is what it should cover, so you know what you are paying for and what to ask before you agree to anything.",
+    sections: [
+      {
+        heading: "Planning comes before posting",
+        body: [
+          "Good management starts with a monthly plan, not a daily scramble. The plan says what you want people to do after they see a post (call, book, visit, buy), the topics you will post about, and the dates that matter to your customers, such as school holidays, month-end paydays, the festive season and your own launches.",
+          "If someone offers to start posting tomorrow without asking about your customers or your goals, they are offering activity, not management.",
+        ],
+      },
+      {
+        heading: "Design that looks like one brand",
+        body: "Your page is often the first place a customer judges you. Every post should look like it came from the same business: the same colours, the same type and the same tone of voice. A good manager builds a small set of templates for your brand and uses them every week, so your page looks just as considered on the hundredth post as on the first.",
+      },
+      {
+        heading: "Captions people actually read",
+        body: "A good caption answers the question a customer is already asking. What is it, what does it cost, where do I get it, and what do I do next? Every post should end with one clear next step, such as a WhatsApp link, a booking link or a phone number.",
+      },
+      {
+        heading: "Replying to comments and messages",
+        body: "Social media is a conversation. A customer who asks a question in the comments and hears nothing back usually buys somewhere else. Ask who will reply to comments and direct messages, how quickly, and what happens when a question needs you personally, like a custom quote or a complaint.",
+      },
+      {
+        heading: "Reels and short video",
+        body: "Short video now reaches more people on Instagram, Facebook and TikTok than still images do. You do not need a film crew to start. A phone, good light and a clear idea of what to film each week is enough. A manager should tell you what to film, or come and film it, and then edit it into something worth watching to the end.",
+      },
+      {
+        heading: "Reports that tell you something",
+        body: "A monthly report should show more than likes. Ask for the numbers that connect to money: messages received, calls, link clicks, and the bookings or sales you can trace back to a post. Then ask what will change next month because of those numbers.",
+      },
+      {
+        heading: "Questions to ask before you hire",
+        list: [
+          "Can I see pages you manage now, and what changed for those businesses?",
+          "Who keeps the page logins and the design files if we stop working together?",
+          "How many posts, stories and reels are included each month?",
+          "Do you write the captions and reply to messages, or only design?",
+          "Will I see and approve posts before they go out?",
+          "Is paid advertising included, and is the ad budget separate from your fee?",
+        ],
+      },
+      {
+        heading: "Signs it is working",
+        body: "In the first month you should see a page that looks finished and consistent. By the second and third month you should see more messages and enquiries, not only more likes. If after three months nobody can point to a single customer who came from social media, it is time to ask why.",
+      },
+    ],
+    cta: "Request a consultation about how your brand shows up on social media.",
+  },
+  {
     slug: "how-to-set-up-whatsapp-business-in-zimbabwe",
     title: "How to Set Up WhatsApp Business in Zimbabwe",
     description:
