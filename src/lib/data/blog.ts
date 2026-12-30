@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
     title: "Social Media Management: What It Includes and What to Ask",
     description:
       "Thinking of handing your business pages to someone else? Here is what social media management should cover, what to ask first, and the signs it is working.",
-    publishedAt: "2026-12-31",
+    publishedAt: "2026-12-30",
     category: "Content & Social",
     readingTime: "6 min read",
     intro:
