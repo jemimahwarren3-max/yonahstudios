@@ -18,6 +18,60 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "plan-a-month-of-social-media-posts",
+    title: "How to Plan a Month of Social Media Posts in One Afternoon",
+    description:
+      "Plan four weeks of posts in one sitting: pick one goal, set content pillars, mark the dates that matter, batch the work and leave room for real moments.",
+    publishedAt: "2026-12-31",
+    category: "Content & Social",
+    readingTime: "5 min read",
+    intro:
+      "Most businesses post when they remember, which usually means posting least in the busiest weeks, exactly when customers are paying attention. A month plan fixes that. It takes about one afternoon the first time, and it gets faster every month after. Here is how to do it.",
+    sections: [
+      {
+        heading: "Start with one goal for the month",
+        body: "Pick the single thing you most want from social media this month: more bookings, more walk-ins, more enquiries for one service, or more people on your WhatsApp list. Every post in the plan should move people one step closer to it. If a post idea does not, save it for another month.",
+      },
+      {
+        heading: "Choose three or four content pillars",
+        body: [
+          "Pillars are the few themes you come back to every week. For a restaurant they might be the food, the people behind it, customer moments and offers. For a salon they might be results, tips, the team and booking reminders.",
+          "Pillars stop you staring at a blank screen, because each week you are only filling a few slots you already know.",
+        ],
+      },
+      {
+        heading: "Mark the dates that matter",
+        body: "Open a calendar and mark the dates your customers care about: month-end paydays, school holidays, public holidays, local events and your own launches or price changes. Put your strongest posts in the days just before those dates, when people are deciding where to spend.",
+      },
+      {
+        heading: "Set a rhythm you can keep",
+        body: [
+          "Three good posts a week beat seven rushed ones. Choose a rhythm you can hold for the whole month, for example a reel on Monday, a photo post on Wednesday and an offer or reminder on Friday, with stories on the days in between.",
+          "Write the rhythm down as a simple grid, with dates down the side and pillars across the top, and fill one square per post.",
+        ],
+      },
+      {
+        heading: "Batch the work",
+        body: "Doing each kind of task in one go is what makes a month fit into an afternoon:",
+        list: [
+          "Write all the captions in one sitting, each ending with one clear next step",
+          "Take or gather all the photos in one session, in the same light and style",
+          "Design every graphic from the same templates so the month looks like one brand",
+          "Film the month's short videos in a single morning",
+        ],
+      },
+      {
+        heading: "Leave room for what happens",
+        body: "Keep one slot a week open for something you cannot plan: a kind message from a customer, a full house on Saturday, new stock arriving. Real moments often do best because they feel current.",
+      },
+      {
+        heading: "Review before you plan the next month",
+        body: "At month-end, look at which posts brought messages, calls or visits, not only likes. Do more of what worked, drop what did not, and build the next plan from there.",
+      },
+    ],
+    cta: "Request a consultation and plan your next month of content with us.",
+  },
+  {
     slug: "what-social-media-management-includes",
     title: "Social Media Management: What It Includes and What to Ask",
     description:
