@@ -18,6 +18,62 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "facebook-ads-likes-but-no-customers",
+    title: "Why Your Facebook Ads Get Likes but No Customers",
+    description:
+      "Paying for Facebook and Instagram ads that bring likes but no sales? Here are the usual causes, from the wrong objective to slow replies, and how to fix each one.",
+    publishedAt: "2027-01-01",
+    category: "Content & Social",
+    readingTime: "6 min read",
+    intro:
+      "You put money behind an ad, the likes roll in, and the phone stays quiet. It is one of the most common frustrations for small businesses on Facebook and Instagram. The good news is that the cause is usually one of a handful of fixable problems. Here they are, in the order we check them.",
+    sections: [
+      {
+        heading: "You asked for likes, so you got likes",
+        body: [
+          "When you set up an ad, Meta asks you to choose an objective, such as awareness, traffic, engagement, leads or sales. The system then goes looking for the people most likely to do exactly that. If you chose engagement, it finds people who like and comment, and those are often not the people who buy.",
+          "If your customers contact you on WhatsApp or Messenger, choose an objective built for messages or leads. If you sell online, choose traffic or sales. Boosting a post straight from your page is quick, but check which result the boost is aiming for before you pay.",
+        ],
+      },
+      {
+        heading: "The ad does not say what to do next",
+        body: "A beautiful image with no clear next step gets admired and scrolled past. Every ad should answer three questions in the first line: what it is, why it matters to the person seeing it, and what to do now. Then use a button that matches that action, such as Send message, Book now or Shop now.",
+      },
+      {
+        heading: "The design looks like everyone else's",
+        body: "People decide in a second whether a business looks trustworthy. Stock photos, crowded text and clashing colours make an ad feel cheap, even when the offer is good. Use your own photos where you can, keep text short and large, and make every ad look like it came from the same brand.",
+      },
+      {
+        heading: "The audience is too wide or too narrow",
+        body: "An audience of everyone in the country spreads your budget thin. An audience squeezed down to a tiny interest group can stop the ad from learning. Start with the places you actually serve and the age range that actually buys from you, then let the results guide your next change.",
+      },
+      {
+        heading: "The click lands somewhere confusing",
+        body: "Follow your own ad as a customer would. If the button opens a website that is slow on a phone, a page with no prices or booking details, or a WhatsApp chat with no greeting, people give up. Make the first screen they land on answer the question the ad raised.",
+      },
+      {
+        heading: "Replies come too late",
+        body: "Someone who messages after seeing an ad is at their most interested in that moment. If the reply comes the next day, they have usually moved on to a competitor. Set up a greeting message and quick replies, and make sure someone checks messages often while the ad is running.",
+      },
+      {
+        heading: "You are measuring the wrong number",
+        body: "Cost per like tells you very little. Track cost per message, cost per lead or cost per sale instead, and compare it with what a new customer is worth to you. An ad with fewer likes can still be your best ad if it brings in paying customers.",
+      },
+      {
+        heading: "A quick check before your next ad",
+        list: [
+          "Is the objective set to messages, leads, traffic or sales, not engagement?",
+          "Does the first line say what it is and what to do next?",
+          "Does the design look like your brand, with your own photos?",
+          "Is the audience set to the places and people you actually serve?",
+          "Does the click land somewhere that answers the customer's question?",
+          "Is someone ready to reply to messages quickly?",
+        ],
+      },
+    ],
+    cta: "Request a consultation and we will review your ads and social pages with you.",
+  },
+  {
     slug: "plan-a-month-of-social-media-posts",
     title: "How to Plan a Month of Social Media Posts in One Afternoon",
     description:
