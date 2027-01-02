@@ -18,6 +18,60 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "brand-identity-vs-logo",
+    title: "Brand Identity vs Logo: What You Are Actually Paying For",
+    description:
+      "A logo is one piece of a brand identity. Here is what a full identity includes, why it matters for small businesses, and how to tell which one you need.",
+    publishedAt: "2027-01-02",
+    category: "Brand Identity",
+    readingTime: "5 min read",
+    intro:
+      "Many business owners ask for a logo when what they really want is to look like a business people trust. A logo helps, but on its own it rarely does that job. Here is the difference between a logo and a brand identity, and how to decide which one your business needs right now.",
+    sections: [
+      {
+        heading: "A logo is a mark. An identity is a system.",
+        body: [
+          "A logo is the symbol or wordmark that stands for your business. It goes on your sign, your profile picture and your invoices.",
+          "A brand identity is the whole visual system around that mark: the colours, the fonts, the way photos look, the layouts you use and the tone of your words. It is what makes a post, a flyer and a website all feel like they came from the same business, even before anyone reads the name.",
+        ],
+      },
+      {
+        heading: "What a full brand identity usually includes",
+        list: [
+          "A main logo, plus simpler versions for small spaces like profile pictures and favicons",
+          "A colour palette, with clear rules for which colour does what",
+          "One or two typefaces, with sizes for headings and body text",
+          "A photo and image style, so every picture feels like part of the same world",
+          "Templates for the things you make most, such as social posts, flyers and price lists",
+          "A short guide that shows how to use all of it, and how not to",
+        ],
+      },
+      {
+        heading: "Why a logo alone often falls short",
+        body: "Without an identity, every new flyer or post gets designed from scratch, often by different people. Colours drift, fonts change and the business starts to look different everywhere it appears. Customers notice that, even if they cannot say why, and it quietly lowers their trust.",
+      },
+      {
+        heading: "When a logo is enough for now",
+        body: "If you are just testing an idea, selling at a market stall or still deciding what the business will become, a clean logo and two colours can carry you for a while. Keep it simple, use it the same way everywhere, and plan a full identity once the business is steady.",
+      },
+      {
+        heading: "When you need the full identity",
+        body: "If you are raising prices, moving into a more premium market, opening a second branch, launching a website or spending money on ads, you need the full system. Each of those moments puts your brand in front of people who do not know you yet, and the identity is what makes them take you seriously.",
+      },
+      {
+        heading: "Questions to ask a designer",
+        list: [
+          "Will I get versions of the logo for light and dark backgrounds and for small sizes?",
+          "Will you give me the colour codes and font names in writing?",
+          "Are social media and print templates part of the work?",
+          "Will I own the final files, in formats I can use and share?",
+          "How many rounds of changes are included?",
+        ],
+      },
+    ],
+    cta: "Request a consultation about building a brand identity that fits where your business is going.",
+  },
+  {
     slug: "facebook-ads-likes-but-no-customers",
     title: "Why Your Facebook Ads Get Likes but No Customers",
     description:
